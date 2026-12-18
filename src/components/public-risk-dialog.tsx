@@ -126,7 +126,7 @@ export function PublicRiskDialog({
         </label>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-border">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-between gap-2 pt-2 border-t border-border">
           <Button
             type="button"
             variant="default"
@@ -138,7 +138,7 @@ export function PublicRiskDialog({
             <span>{t.riskDialog.switchToPrivate}</span>
           </Button>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <div className="flex items-center gap-2 w-full sm:w-auto sm:ml-auto justify-end">
             <Button
               type="button"
               variant="ghost"
