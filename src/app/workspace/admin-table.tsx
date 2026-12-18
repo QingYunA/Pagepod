@@ -634,7 +634,7 @@ export default function AdminTable({
                 const isLast = idx === breadcrumbs.length - 1;
                 return (
                   <div key={idx} className="flex items-center gap-1.5">
-                    {idx > 0 && <ChevronRight className="w-3 h-3 text-muted-foreground/60" />}
+                    {idx > 0 && <ChevronRight className="w-3 h-3 text-muted-foreground" />}
                     <button
                       type="button"
                       onClick={() => {
@@ -788,7 +788,7 @@ export default function AdminTable({
                       <td colSpan={isAdmin ? 10 : 9} className="py-16 text-center text-muted-foreground space-y-1">
                         <Inbox className="w-6 h-6 mx-auto opacity-50 mb-1" />
                         <p>{t.workspace.noProjectsFound}</p>
-                        <p className="text-xs text-muted-foreground/60">{t.workspace.emptyFilterHint}</p>
+                        <p className="text-xs text-muted-foreground">{t.workspace.emptyFilterHint}</p>
                       </td>
                     </tr>
                   ) : (
@@ -912,7 +912,7 @@ export default function AdminTable({
                               </Link>
                             </div>
                             {item.description && (
-                              <div className="text-xs text-muted-foreground/80 truncate mt-0.5">
+                              <div className="text-xs text-muted-foreground truncate mt-0.5">
                                 {item.description}
                               </div>
                             )}
@@ -1046,7 +1046,7 @@ export default function AdminTable({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {filtered.length === 0 ? (
                 <div className="col-span-full py-16 text-center text-xs text-muted-foreground space-y-2">
-                  <Inbox className="w-8 h-8 mx-auto text-muted-foreground/50" />
+                  <Inbox className="w-8 h-8 mx-auto text-muted-foreground" />
                   <p className="font-medium text-foreground">{t.workspace.emptyFolderProjects}</p>
                   <p>{t.workspace.emptyFolderAdjust}</p>
                 </div>
@@ -1135,7 +1135,7 @@ export default function AdminTable({
                             {item.description}
                           </CardDescription>
                         ) : (
-                          <p className="text-xs text-muted-foreground/60 italic pt-0.5">{t.workspace.noDescription}</p>
+                          <p className="text-xs text-muted-foreground italic pt-0.5">{t.workspace.noDescription}</p>
                         )}
                       </CardHeader>
 

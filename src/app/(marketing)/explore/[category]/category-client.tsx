@@ -122,7 +122,7 @@ export default function CategoryProjectsGrid({
       {/* Projects Cards Grid */}
       {filteredProjects.length === 0 ? (
         <div className="text-center py-16 border border-dashed border-border rounded-xl bg-card/40">
-          <Icon className="w-8 h-8 text-muted-foreground/40 mx-auto mb-3" />
+          <Icon className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
           <p className="text-sm text-muted-foreground mb-4">
             No public projects uploaded in {categoryName} yet.
           </p>

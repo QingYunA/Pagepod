@@ -155,11 +155,11 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
           <Link href="/" className="hover:text-foreground transition-colors">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/60" />
+          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
           <Link href="/explore" className="hover:text-foreground transition-colors">
             Explore
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/60" />
+          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
           <span className="text-foreground font-medium">{catInfo.nameEn}</span>
         </nav>
 
@@ -246,7 +246,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                     <ItemIcon className="w-4 h-4 text-muted-foreground" />
                     <span className="font-medium text-foreground">{item.nameEn}</span>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-muted-foreground/60" />
+                  <ChevronRight className="w-4 h-4 text-muted-foreground" />
                 </Link>
               );
             })}
