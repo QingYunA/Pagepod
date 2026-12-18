@@ -396,10 +396,13 @@ export default function WorkspaceUploadPage() {
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Top Header */}
         <div className="flex items-center justify-between pb-4 border-b border-border">
-          <Button variant="ghost" size="sm" asChild className="h-9 text-sm text-muted-foreground hover:text-foreground">
-            <Link href="/workspace" prefetch={true}>
-              <ArrowLeft className="w-4 h-4 mr-1.5" /> {t.upload.backToProjects}
-            </Link>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-9 text-sm text-muted-foreground hover:text-foreground"
+            render={<Link href="/workspace" prefetch={true} />}
+          >
+            <ArrowLeft className="w-4 h-4 mr-1.5" /> {t.upload.backToProjects}
           </Button>
           <div className="flex items-center gap-2">
             <LanguageToggle />
@@ -469,10 +472,12 @@ export default function WorkspaceUploadPage() {
             )}
 
             <div className="pt-2 flex items-center justify-center gap-2.5">
-              <Button size="sm" asChild className="h-9 text-sm">
-                <Link href={`/p/${successSlug}`}>
-                  {t.upload.viewInRunner}
-                </Link>
+              <Button
+                size="sm"
+                className="h-9 text-sm"
+                render={<Link href={`/p/${successSlug}`} />}
+              >
+                {t.upload.viewInRunner}
               </Button>
               <Button
                 size="sm"
@@ -497,7 +502,7 @@ export default function WorkspaceUploadPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Input Type Selector using Tabs */}
             <Tabs value={mode} onValueChange={(v) => setMode(v as "file" | "paste")}>
-              <TabsList className="grid grid-cols-2 w-full h-10">
+              <TabsList aria-label={t.upload.tabsLabel} className="grid grid-cols-2 w-full h-10">
                 <TabsTrigger value="file" className="gap-2 text-sm font-medium">
                   <FolderArchive className="w-4 h-4" />
                   <span>{t.upload.tabFile}</span>
@@ -699,16 +704,17 @@ export default function WorkspaceUploadPage() {
                     <Select
                       id="upload-folder"
                       value={selectedFolderId || ""}
-                      onChange={(e) => setSelectedFolderId(e.target.value ? e.target.value : null)}
+                      onValueChange={(value) => setSelectedFolderId(value ? value : null)}
+                      options={[
+                        { value: "", label: t.workspace.rootFolderOption },
+                        ...buildIndentedFolderList(folders).map((f) => ({
+                          value: f.id,
+                          label: f.name,
+                          depth: f.depth,
+                        })),
+                      ]}
                       className="text-xs h-8 px-2.5 py-1 bg-muted/20 border-border w-52"
-                    >
-                      <option value="">{t.workspace.rootFolderOption}</option>
-                      {buildIndentedFolderList(folders).map((f) => (
-                        <option key={f.id} value={f.id}>
-                          {"\u00A0\u00A0".repeat(f.depth)}{f.depth > 0 ? "└─ " : ""}{f.name}
-                        </option>
-                      ))}
-                    </Select>
+                    />
                     <span className="text-xs text-muted-foreground">
                       {t.workspace.selectTargetFolder}
                     </span>
@@ -724,16 +730,18 @@ export default function WorkspaceUploadPage() {
                     <Select
                       id="upload-language"
                       value={language}
-                      onChange={(e) => setLanguage(e.target.value)}
+                      onValueChange={setLanguage}
+                      options={[
+                        {
+                          value: "auto",
+                          label: `${t.workspace.languageAuto}${detectedLangHint ? ` → ${detectedLangHint === "zh" ? t.workspace.langZh : detectedLangHint === "en" ? t.workspace.langEn : t.workspace.langOther}` : ""}`,
+                        },
+                        { value: "zh", label: t.workspace.langZh },
+                        { value: "en", label: t.workspace.langEn },
+                        { value: "other", label: t.workspace.langOther },
+                      ]}
                       className="text-xs sm:text-sm h-9 px-3 py-1 bg-muted/20 border-border w-56"
-                    >
-                      <option value="auto">
-                        {t.workspace.languageAuto}{detectedLangHint ? ` → ${detectedLangHint === "zh" ? t.workspace.langZh : detectedLangHint === "en" ? t.workspace.langEn : t.workspace.langOther}` : ""}
-                      </option>
-                      <option value="zh">{t.workspace.langZh}</option>
-                      <option value="en">{t.workspace.langEn}</option>
-                      <option value="other">{t.workspace.langOther}</option>
-                    </Select>
+                    />
                     <span className="text-xs text-muted-foreground">
                       {t.workspace.languageHint}
                     </span>
@@ -806,22 +814,23 @@ export default function WorkspaceUploadPage() {
                     <Select
                       id="upload-visibility"
                       value={visibility}
-                      onChange={(e) => {
-                        setVisibility(e.target.value as "public" | "private");
+                      onValueChange={(value) => {
+                        setVisibility(value as "public" | "private");
                         setBypassedRiskCheck(false);
                       }}
+                      options={[
+                        { value: "public", label: t.upload.visibilityPublic },
+                        { value: "private", label: t.upload.visibilityPrivate },
+                      ]}
                       className="h-9 text-sm"
-                    >
-                      <option value="public">{t.upload.visibilityPublic}</option>
-                      <option value="private">{t.upload.visibilityPrivate}</option>
-                    </Select>
+                    />
                   </div>
 
                   <div className="flex flex-col justify-end gap-2">
                     <label className="flex items-center gap-2.5 h-9 cursor-pointer select-none">
                       <Checkbox
                         checked={isPinned}
-                        onChange={(e) => setIsPinned(e.target.checked)}
+                        onCheckedChange={setIsPinned}
                       />
                       <span className="text-sm text-foreground font-medium">
                         {t.workspace.workspacePinLabel}
@@ -832,7 +841,7 @@ export default function WorkspaceUploadPage() {
                       <label className="flex items-center gap-2.5 h-9 cursor-pointer select-none">
                         <Checkbox
                           checked={isGlobalPinned}
-                          onChange={(e) => setIsGlobalPinned(e.target.checked)}
+                          onCheckedChange={setIsGlobalPinned}
                         />
                         <span className="text-sm text-foreground font-medium flex items-center gap-1.5">
                           <Globe className="w-4 h-4 text-foreground" />
@@ -878,7 +887,7 @@ export default function WorkspaceUploadPage() {
                         <label className="flex items-start gap-2.5 cursor-pointer select-none pt-1">
                           <Checkbox
                             checked={isWhiteLabel}
-                            onChange={(e) => setIsWhiteLabel(e.target.checked)}
+                            onCheckedChange={setIsWhiteLabel}
                           />
                           <div>
                             <span className="text-sm text-foreground font-medium block">

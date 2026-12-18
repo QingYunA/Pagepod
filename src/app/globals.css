@@ -1,3 +1,4 @@
+@layer ui-sdk;
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
 
@@ -131,34 +132,6 @@ body {
   --dropdown-close-dur: 120ms;
   --modal-open-dur: 220ms;
   --modal-close-dur: 140ms;
-}
-
-/* Radix Dialog Animations */
-@keyframes dialog-overlay-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes dialog-overlay-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-@keyframes dialog-content-in {
-  from { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
-  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-}
-@keyframes dialog-content-out {
-  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  to { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
-}
-
-/* Radix DropdownMenu Animations (Origin-aware) */
-@keyframes dropdown-in {
-  from { opacity: 0; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes dropdown-out {
-  from { opacity: 1; transform: scale(1); }
-  to { opacity: 0; transform: scale(0.98); }
 }
 
 /* Error State Shake (transitions-dev #12) */

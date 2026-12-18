@@ -5,7 +5,8 @@ import { useLanguage } from "@/lib/i18n/context";
 import { translations, type Locale } from "@/lib/i18n/translations";
 import { isClientCloudMode } from "@/lib/supabase/client";
 import { InstantUploadCard } from "@/components/instant-upload-card";
-import { Badge } from "@/components/ui/badge";
+import { badgeVariants } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowDown } from "lucide-react";
 
@@ -74,22 +75,17 @@ export function HeroSection({ initialLocale }: { initialLocale?: Locale }) {
               </p>
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                 {quickCategories.map((cat) => (
-                  <Badge
+                  <button
                     key={cat.id}
-                    variant="outline"
-                    role="button"
-                    tabIndex={0}
+                    type="button"
                     onClick={handleBrowseShowcase}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleBrowseShowcase();
-                      }
-                    }}
-                    className="text-xs font-normal text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer border-border/60 py-0.5 px-2"
+                    className={cn(
+                      badgeVariants({ variant: "outline" }),
+                      "font-normal text-muted-foreground hover:text-foreground hover:bg-muted/80 cursor-pointer border-border/60 py-0.5 px-2"
+                    )}
                   >
                     {cat.label}
-                  </Badge>
+                  </button>
                 ))}
               </div>
             </div>

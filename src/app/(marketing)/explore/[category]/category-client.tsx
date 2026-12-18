@@ -126,9 +126,7 @@ export default function CategoryProjectsGrid({
           <p className="text-sm text-muted-foreground mb-4">
             No public projects uploaded in {categoryName} yet.
           </p>
-          <Button asChild size="sm" className="h-9 text-sm">
-            <Link href="/workspace/upload">Be the first to publish</Link>
-          </Button>
+          <Button size="sm" className="h-9 text-sm" render={<Link href="/workspace/upload" />}>Be the first to publish</Button>
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -163,11 +161,14 @@ export default function CategoryProjectsGrid({
                   /p/{project.slug}
                 </span>
 
-                <Button size="sm" variant="outline" asChild className="h-8 text-xs gap-1.5 px-3">
-                  <Link href={`/p/${project.slug}`}>
-                    <Play className="w-3.5 h-3.5 text-emerald-500 fill-emerald-500" />
-                    <span>Play</span>
-                  </Link>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="h-8 text-xs gap-1.5 px-3"
+                  render={<Link href={`/p/${project.slug}`} />}
+                >
+                  <Play className="w-3.5 h-3.5 text-emerald-500 fill-emerald-500" />
+                  <span>Play</span>
                 </Button>
               </div>
             </div>

@@ -2,6 +2,9 @@ export type Locale = "zh" | "en";
 
 export const translations = {
   zh: {
+    common: {
+      close: "关闭",
+    },
     nav: {
       home: "首页",
       showcase: "画廊",
@@ -693,6 +696,7 @@ export const translations = {
       pageSubtitle: "支持 HTML 拖拽上传、静态资源 Zip 压缩包自动解压平铺，或直接粘贴源代码。",
       backToProjects: "返回项目列表",
       hubBadge: "upload hub",
+      tabsLabel: "上传方式",
       tabFile: "上传文件 (.html / .zip)",
       tabPaste: "直接粘贴代码",
       dropActive: "松开鼠标即可上传该文件",
@@ -825,6 +829,9 @@ export const translations = {
     },
   },
   en: {
+    common: {
+      close: "Close",
+    },
     nav: {
       home: "Home",
       showcase: "Showcase",
@@ -1516,6 +1523,7 @@ export const translations = {
       pageSubtitle: "Drag & drop single HTML files, upload zipped asset bundles, or paste raw HTML code directly.",
       backToProjects: "Back to Projects",
       hubBadge: "upload hub",
+      tabsLabel: "Upload method",
       tabFile: "Upload File (.html / .zip)",
       tabPaste: "Paste Raw Code",
       dropActive: "Drop file to upload immediately",

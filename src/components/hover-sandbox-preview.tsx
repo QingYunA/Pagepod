@@ -467,13 +467,11 @@ export default function HoverSandboxPreview({
                 </Button>
                 <Button
                   size="sm"
-                  asChild
                   className="h-8 px-3 text-xs gap-1.5 bg-neutral-100 hover:bg-white text-neutral-950 font-medium"
+                  render={<Link href={`/p/${slug}`} target="_blank" />}
                 >
-                  <Link href={`/p/${slug}`} target="_blank">
-                    <span>{t.gallery.openAnyway}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </Link>
+                  <span>{t.gallery.openAnyway}</span>
+                  <ExternalLink className="w-3 h-3" />
                 </Button>
               </div>
             </div>
@@ -500,13 +498,11 @@ export default function HoverSandboxPreview({
                 </Button>
                 <Button
                   size="sm"
-                  asChild
                   className="h-8 px-3 text-xs gap-1.5 bg-neutral-100 text-neutral-950 font-medium"
+                  render={<Link href={`/p/${slug}`} target="_blank" />}
                 >
-                  <Link href={`/p/${slug}`} target="_blank">
-                    <span>{t.gallery.openAnyway}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </Link>
+                  <span>{t.gallery.openAnyway}</span>
+                  <ExternalLink className="w-3 h-3" />
                 </Button>
               </div>
             </div>
@@ -637,13 +633,11 @@ export default function HoverSandboxPreview({
                 </Button>
                 <Button
                   size="sm"
-                  asChild
                   className="h-8 px-3 text-xs gap-1.5 bg-neutral-100 hover:bg-white text-neutral-950 font-medium"
+                  render={<Link href={`/p/${slug}`} target="_blank" />}
                 >
-                  <Link href={`/p/${slug}`} target="_blank">
-                    <span>{defaultOpenText}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </Link>
+                  <span>{defaultOpenText}</span>
+                  <ExternalLink className="w-3 h-3" />
                 </Button>
               </div>
               <button

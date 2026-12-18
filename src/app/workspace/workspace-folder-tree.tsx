@@ -172,29 +172,21 @@ export default function WorkspaceFolderTree({
     return (
       <div key={node.folder.id} className="space-y-0.5">
         <div
-          role="button"
-          tabIndex={0}
-          onClick={() => onSelectScope({ type: "folder", folderId: node.folder.id })}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              onSelectScope({ type: "folder", folderId: node.folder.id });
-            }
-          }}
           style={{ paddingLeft: `${node.depth * 14 + 8}px` }}
           className={cn(
-            "group flex items-center justify-between py-1.5 pr-2 rounded-md text-xs cursor-pointer select-none transition-colors",
+            "group relative flex items-center justify-between pr-2 rounded-md text-xs select-none transition-colors",
             isSelected
               ? "bg-secondary text-secondary-foreground font-medium"
               : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
           )}
         >
-          <div className="flex items-center gap-1.5 min-w-0 truncate">
+          <div className="flex items-center gap-1.5 min-w-0 flex-1">
             {/* Expand / Collapse toggle chevron */}
             {hasChildren ? (
               <button
                 type="button"
                 onClick={(e) => toggleExpand(node.folder.id, e)}
-                className="w-4 h-4 flex items-center justify-center text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
+                className="relative z-10 w-4 h-4 flex items-center justify-center text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
                 title={isExpanded ? t.workspace.collapse : t.workspace.expand}
               >
                 {isExpanded ? (
@@ -207,13 +199,20 @@ export default function WorkspaceFolderTree({
               <div className="w-4 h-4 shrink-0" />
             )}
 
-            {isSelected ? (
-              <FolderOpen className="w-3.5 h-3.5 text-foreground shrink-0" />
-            ) : (
-              <FolderIcon className="w-3.5 h-3.5 opacity-70 shrink-0" />
-            )}
+            <button
+              type="button"
+              onClick={() => onSelectScope({ type: "folder", folderId: node.folder.id })}
+              aria-current={isSelected ? "true" : undefined}
+              className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 py-1.5 text-left outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-1 focus-visible:after:ring-ring"
+            >
+              {isSelected ? (
+                <FolderOpen className="w-3.5 h-3.5 text-foreground shrink-0" />
+              ) : (
+                <FolderIcon className="w-3.5 h-3.5 opacity-70 shrink-0" />
+              )}
 
-            <span className="truncate">{node.folder.name}</span>
+              <span className="truncate">{node.folder.name}</span>
+            </button>
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
@@ -231,33 +230,36 @@ export default function WorkspaceFolderTree({
 
             {/* Folder options dropdown */}
             <DropdownMenu>
-              <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
-                <button
-                  type="button"
-                  className="opacity-0 group-hover:opacity-100 hover:bg-muted p-1 rounded-sm text-muted-foreground hover:text-foreground cursor-pointer transition-opacity"
-                  title={t.workspace.folders}
-                >
-                  <MoreVertical className="w-3 h-3" />
-                </button>
+              <DropdownMenuTrigger
+                render={
+                  <button
+                    type="button"
+                    className="relative z-10 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-open:opacity-100 hover:bg-muted p-1 rounded-sm text-muted-foreground hover:text-foreground cursor-pointer transition-opacity"
+                    title={t.workspace.folders}
+                    aria-label={t.workspace.folders}
+                  />
+                }
+              >
+                <MoreVertical className="w-3 h-3" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-36 text-xs">
                 <DropdownMenuItem
-                  onClick={(e) => handleOpenCreate(node.folder.id, e)}
+                  onSelect={() => handleOpenCreate(node.folder.id)}
                   className="gap-2 cursor-pointer text-xs"
                 >
                   <FolderPlus className="w-3.5 h-3.5" />
                   <span>{t.workspace.newSubFolder}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  onClick={(e) => handleOpenRename(node.folder, e)}
+                  onSelect={() => handleOpenRename(node.folder)}
                   className="gap-2 cursor-pointer text-xs"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   <span>{t.workspace.renameFolder}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  onClick={(e) => handleOpenDelete(node.folder, e)}
-                  className="gap-2 cursor-pointer text-xs text-destructive focus:text-destructive"
+                  onSelect={() => handleOpenDelete(node.folder)}
+                  className="gap-2 cursor-pointer text-xs text-destructive data-highlighted:text-destructive"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>{t.workspace.deleteFolder}</span>
@@ -394,7 +396,10 @@ export default function WorkspaceFolderTree({
               placeholder={t.workspace.folderNamePlaceholder}
               autoFocus
               onKeyDown={(e) => {
-                if (e.key === "Enter") handleConfirmCreate();
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleConfirmCreate();
+                }
               }}
               className="h-9 text-sm bg-muted/20 border-border"
             />
@@ -439,7 +444,10 @@ export default function WorkspaceFolderTree({
               placeholder={t.workspace.folderNamePlaceholder}
               autoFocus
               onKeyDown={(e) => {
-                if (e.key === "Enter") handleConfirmRename();
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleConfirmRename();
+                }
               }}
               className="h-9 text-sm bg-muted/20 border-border"
             />

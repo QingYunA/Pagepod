@@ -80,20 +80,22 @@ export function NotificationBell() {
 
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative h-9 w-9 rounded-md text-muted-foreground hover:text-foreground border border-border/50"
-          title={t.notifications?.title || "Notifications"}
-        >
-          <Bell className="w-4 h-4" />
-          {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-amber-500 px-1 text-xs font-bold text-black ring-2 ring-background">
-              {unreadCount > 9 ? "9+" : unreadCount}
-            </span>
-          )}
-        </Button>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="relative h-9 w-9 rounded-md text-muted-foreground hover:text-foreground border border-border/50"
+            title={t.notifications?.title || "Notifications"}
+          />
+        }
+      >
+        <Bell className="w-4 h-4" />
+        {unreadCount > 0 && (
+          <span className="absolute -top-1 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-amber-500 px-1 text-xs font-bold text-black ring-2 ring-background">
+            {unreadCount > 9 ? "9+" : unreadCount}
+          </span>
+        )}
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
@@ -141,7 +143,7 @@ export function NotificationBell() {
               return (
                 <DropdownMenuItem
                   key={notif.id}
-                  onClick={() => !notif.isRead && handleMarkOne(notif.id)}
+                  onSelect={() => !notif.isRead && handleMarkOne(notif.id)}
                   className={cn(
                     "flex items-start gap-3 p-3.5 cursor-pointer rounded-none focus:bg-muted/40 transition-colors",
                     !notif.isRead && "bg-amber-500/[0.03]"

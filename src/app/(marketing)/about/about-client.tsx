@@ -57,20 +57,27 @@ export default function AboutClient() {
           {page.communityDesc}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Button variant="outline" size="sm" asChild className="h-8 text-xs font-mono">
-            <a
-              href="https://github.com/QingYunA/html-manager"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {page.viewGitHub}
-            </a>
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-8 text-xs font-mono"
+            render={
+              <a
+                href="https://github.com/QingYunA/html-manager"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            {page.viewGitHub}
           </Button>
-          <Button size="sm" asChild className="h-8 text-xs gap-1.5">
-            <Link href="/workspace/upload">
-              <span>{page.startDeploy}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+          <Button
+            size="sm"
+            className="h-8 text-xs gap-1.5"
+            render={<Link href="/workspace/upload" />}
+          >
+            <span>{page.startDeploy}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Button>
         </div>
       </div>
@@ -97,11 +104,13 @@ export default function AboutClient() {
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{contactEmail}</span>
           </Button>
-          <Button size="sm" asChild className="h-8 text-xs gap-1.5">
-            <a href={`mailto:${contactEmail}`}>
-              <Mail className="w-3.5 h-3.5" />
-              <span>{page.contactButton}</span>
-            </a>
+          <Button
+            size="sm"
+            className="h-8 text-xs gap-1.5"
+            render={<a href={`mailto:${contactEmail}`} />}
+          >
+            <Mail className="w-3.5 h-3.5" />
+            <span>{page.contactButton}</span>
           </Button>
         </div>
       </div>

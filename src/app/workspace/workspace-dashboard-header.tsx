@@ -33,13 +33,11 @@ export function WorkspaceApiTokenHeaderButton() {
     <Button
       variant="outline"
       size="sm"
-      asChild
       className="h-9 text-sm gap-1.5 border-border hidden sm:inline-flex"
+      render={<Link href="/workspace/settings/tokens" prefetch={true} />}
     >
-      <Link href="/workspace/settings/tokens" prefetch={true}>
-        <Key className="w-4 h-4" />
-        <span>{t.nav.apiTokens}</span>
-      </Link>
+      <Key className="w-4 h-4" />
+      <span>{t.nav.apiTokens}</span>
     </Button>
   );
 }
@@ -81,12 +79,10 @@ export default function WorkspaceDashboardHeader({
             <Button
               variant="outline"
               size="sm"
-              asChild
               className="h-9 text-sm border-border text-foreground hover:bg-muted"
+              render={<Link href="/workspace/settings" />}
             >
-              <Link href="/workspace/settings">
-                {t.workspace.planBanner.viewDetails}
-              </Link>
+              {t.workspace.planBanner.viewDetails}
             </Button>
           </div>
         </div>
@@ -111,11 +107,9 @@ export default function WorkspaceDashboardHeader({
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <Button size="sm" asChild className="h-9 text-sm gap-1.5">
-              <Link href="/pricing">
-                <span>{t.workspace.planBanner.upgradePro}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+            <Button size="sm" className="h-9 text-sm gap-1.5" render={<Link href="/pricing" />}>
+              <span>{t.workspace.planBanner.upgradePro}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Button>
           </div>
         </div>

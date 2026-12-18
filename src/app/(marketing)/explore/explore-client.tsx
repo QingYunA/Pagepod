@@ -152,11 +152,14 @@ export default function ExploreClient({ projects }: ExploreClientProps) {
             <Sparkles className="w-4 h-4 text-foreground" />
             <span>{t.explore.popularTags}</span>
           </span>
-          <Button variant="ghost" size="sm" asChild className="h-8 text-xs text-muted-foreground hover:text-foreground">
-            <Link href="/" className="gap-1">
-              <span>{t.explore.viewAll}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 text-xs text-muted-foreground hover:text-foreground"
+            render={<Link href="/" className="gap-1" />}
+          >
+            <span>{t.explore.viewAll}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Button>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -241,10 +244,8 @@ export default function ExploreClient({ projects }: ExploreClientProps) {
             <p className="text-sm text-muted-foreground mb-4">
               {locale === "zh" ? "当前暂无公开项目" : "No public projects yet"}
             </p>
-            <Button size="sm" asChild className="h-9 text-sm">
-              <Link href="/workspace/upload">
-                {locale === "zh" ? "+ 上传首个作品" : "+ Publish first work"}
-              </Link>
+            <Button size="sm" className="h-9 text-sm" render={<Link href="/workspace/upload" />}>
+              {locale === "zh" ? "+ 上传首个作品" : "+ Publish first work"}
             </Button>
           </div>
         ) : (
@@ -281,11 +282,14 @@ export default function ExploreClient({ projects }: ExploreClientProps) {
                   </span>
 
                   <div className="flex items-center gap-1.5">
-                    <Button size="sm" variant="outline" asChild className="h-8 text-xs gap-1.5 px-3">
-                      <Link href={`/p/${project.slug}`}>
-                        <Play className="w-3.5 h-3.5 text-emerald-500 fill-emerald-500" />
-                        <span>{t.gallery.openRunner}</span>
-                      </Link>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-8 text-xs gap-1.5 px-3"
+                      render={<Link href={`/p/${project.slug}`} />}
+                    >
+                      <Play className="w-3.5 h-3.5 text-emerald-500 fill-emerald-500" />
+                      <span>{t.gallery.openRunner}</span>
                     </Button>
                   </div>
                 </div>
@@ -304,11 +308,14 @@ export default function ExploreClient({ projects }: ExploreClientProps) {
               {locale === "zh" ? "前往画廊浏览全部列表，支持快速搜索与鼠标悬停即时试玩。" : "Visit the showcase to browse everything with instant search and hover previews."}
             </p>
           </div>
-          <Button variant="outline" size="sm" asChild className="shrink-0 h-9 text-sm">
-            <Link href="/" className="gap-1.5">
-              <span>{t.explore.viewAll}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+          <Button
+            variant="outline"
+            size="sm"
+            className="shrink-0 h-9 text-sm"
+            render={<Link href="/" className="gap-1.5" />}
+          >
+            <span>{t.explore.viewAll}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Button>
         </div>
       </div>

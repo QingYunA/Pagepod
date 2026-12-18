@@ -1,23 +1,36 @@
 import * as React from "react";
+import {
+  Checkbox as CheckboxPrimitive,
+  CheckboxIndicator,
+} from "@ui-sdk/react/checkbox";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type CheckboxProps = React.InputHTMLAttributes<HTMLInputElement>;
+export type CheckboxProps = Omit<
+  React.ComponentProps<typeof CheckboxPrimitive>,
+  "className" | "children" | "checked" | "defaultChecked" | "onCheckedChange"
+> & {
+  className?: string;
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+};
 
-const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
-  ({ className, type = "checkbox", ...props }, ref) => {
-    return (
-      <input
-        type={type}
-        ref={ref}
-        className={cn(
-          "h-3.5 w-3.5 shrink-0 cursor-pointer rounded border-input text-foreground accent-foreground focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
-          className
-        )}
-        {...props}
-      />
-    );
-  }
-);
-Checkbox.displayName = "Checkbox";
+function Checkbox({ className, onCheckedChange, ...props }: CheckboxProps) {
+  return (
+    <CheckboxPrimitive
+      onCheckedChange={(checked) => onCheckedChange?.(checked === true)}
+      className={cn(
+        "inline-flex h-3.5 w-3.5 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-muted-foreground bg-background text-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-checked:border-foreground data-checked:bg-foreground data-indeterminate:border-foreground data-indeterminate:bg-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        className
+      )}
+      {...props}
+    >
+      <CheckboxIndicator aria-hidden="true">
+        <Check className="h-2.5 w-2.5" strokeWidth={3.5} />
+      </CheckboxIndicator>
+    </CheckboxPrimitive>
+  );
+}
 
 export { Checkbox };

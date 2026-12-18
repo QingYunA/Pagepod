@@ -103,72 +103,76 @@ export function UserDropdown({ currentUser }: UserDropdownProps) {
 
   return (
     <DropdownMenu modal={false}>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-9 gap-2 px-2 rounded-full border border-border/60 hover:bg-muted/70 transition-colors data-[state=open]:bg-muted shrink-0"
-        >
-          {/* Avatar / Initial badge */}
-          <div className="w-6 h-6 rounded-full overflow-hidden flex items-center justify-center bg-zinc-900 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 text-xs font-semibold tracking-tighter shrink-0 border border-border">
-            {currentUser.avatarUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={currentUser.avatarUrl}
-                alt={displayName}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <span>{initialLetter}</span>
-            )}
-          </div>
-
-          <span className="text-sm font-medium max-w-[120px] truncate hidden sm:inline-block">
-            {displayName}
-          </span>
-
-          {/* Plan Tier Badge */}
-          {currentUser.planTier === "pro" && (
-            <Badge variant="outline" className="px-2 py-0.5 text-xs font-mono font-bold tracking-wider gap-1 shrink-0">
-              <Sparkles className="w-3 h-3" />
-              <span>PRO</span>
-            </Badge>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-9 gap-2 px-2 rounded-full border border-border/60 hover:bg-muted/70 transition-colors data-open:bg-muted shrink-0"
+          />
+        }
+      >
+        {/* Avatar / Initial badge */}
+        <div className="w-6 h-6 rounded-full overflow-hidden flex items-center justify-center bg-zinc-900 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 text-xs font-semibold tracking-tighter shrink-0 border border-border">
+          {currentUser.avatarUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={currentUser.avatarUrl}
+              alt={displayName}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <span>{initialLetter}</span>
           )}
-          {currentUser.planTier === "lite" && (
-            <Badge variant="outline" className="px-2 py-0.5 text-xs font-mono font-bold tracking-wider gap-1 shrink-0">
-              <Zap className="w-3 h-3" />
-              <span>LITE</span>
-            </Badge>
-          )}
+        </div>
 
-          <ChevronDown className="w-3.5 h-3.5 text-muted-foreground opacity-70 ml-0.5" />
-        </Button>
+        <span className="text-sm font-medium max-w-[120px] truncate hidden sm:inline-block">
+          {displayName}
+        </span>
+
+        {/* Plan Tier Badge */}
+        {currentUser.planTier === "pro" && (
+          <Badge variant="outline" className="px-2 py-0.5 text-xs font-mono font-bold tracking-wider gap-1 shrink-0">
+            <Sparkles className="w-3 h-3" />
+            <span>PRO</span>
+          </Badge>
+        )}
+        {currentUser.planTier === "lite" && (
+          <Badge variant="outline" className="px-2 py-0.5 text-xs font-mono font-bold tracking-wider gap-1 shrink-0">
+            <Zap className="w-3 h-3" />
+            <span>LITE</span>
+          </Badge>
+        )}
+
+        <ChevronDown className="w-3.5 h-3.5 text-muted-foreground opacity-70 ml-0.5" />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
         className="w-64"
         align="end"
         sideOffset={6}
-        onCloseAutoFocus={(e) => e.preventDefault()}
+        finalFocus="none"
       >
         {/* User Identity Header */}
-        <DropdownMenuLabel className="font-normal p-2.5 pb-2">
-          <div className="flex flex-col space-y-1">
-            <div className="flex items-center gap-1.5">
-              <span className="text-sm font-semibold text-foreground truncate">
-                {displayName}
-              </span>
-              <span className="text-xs font-mono px-2 py-0.5 rounded border border-border bg-muted text-muted-foreground uppercase">
-                {isSelfhostOwner ? "OWNER" : currentUser.role}
-              </span>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="font-normal p-2.5 pb-2">
+            <div className="flex flex-col space-y-1">
+              <div className="flex items-center gap-1.5">
+                <span className="text-sm font-semibold text-foreground truncate">
+                  {displayName}
+                </span>
+                <span className="text-xs font-mono px-2 py-0.5 rounded border border-border bg-muted text-muted-foreground uppercase">
+                  {isSelfhostOwner ? "OWNER" : currentUser.role}
+                </span>
+              </div>
+              {currentUser.email && !isSelfhostOwner && (
+                <p className="text-xs text-muted-foreground truncate">
+                  {currentUser.email}
+                </p>
+              )}
             </div>
-            {currentUser.email && !isSelfhostOwner && (
-              <p className="text-xs text-muted-foreground truncate">
-                {currentUser.email}
-              </p>
-            )}
-          </div>
-        </DropdownMenuLabel>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
 
         {/* Membership Perks Showcase (Cloud SaaS only) */}
         {isCloud && !isSelfhostOwner && (
@@ -220,32 +224,38 @@ export function UserDropdown({ currentUser }: UserDropdownProps) {
 
         {/* Primary Shortcuts */}
         <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link href="/workspace" prefetch={true} className="cursor-pointer gap-2">
-              <LayoutDashboard className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>{t.nav.workspace}</span>
-            </Link>
+          <DropdownMenuItem
+            render={<Link href="/workspace" prefetch={true} className="cursor-pointer gap-2" />}
+          >
+            <LayoutDashboard className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>{t.nav.workspace}</span>
           </DropdownMenuItem>
 
-          <DropdownMenuItem asChild>
-            <Link href="/workspace/upload" prefetch={true} className="cursor-pointer gap-2">
-              <Plus className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>{t.nav.publish}</span>
-            </Link>
+          <DropdownMenuItem
+            render={
+              <Link
+                href="/workspace/upload"
+                prefetch={true}
+                className="cursor-pointer gap-2"
+              />
+            }
+          >
+            <Plus className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>{t.nav.publish}</span>
           </DropdownMenuItem>
 
-          <DropdownMenuItem asChild>
-            <Link href="/workspace/settings" className="cursor-pointer gap-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>{t.nav.accountSettings}</span>
-            </Link>
+          <DropdownMenuItem
+            render={<Link href="/workspace/settings" className="cursor-pointer gap-2" />}
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>{t.nav.accountSettings}</span>
           </DropdownMenuItem>
 
-          <DropdownMenuItem asChild>
-            <Link href="/workspace/settings/tokens" className="cursor-pointer gap-2">
-              <Key className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>{t.nav.apiTokens}</span>
-            </Link>
+          <DropdownMenuItem
+            render={<Link href="/workspace/settings/tokens" className="cursor-pointer gap-2" />}
+          >
+            <Key className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>{t.nav.apiTokens}</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
 
@@ -253,12 +263,12 @@ export function UserDropdown({ currentUser }: UserDropdownProps) {
 
         {/* External & Public Hub */}
         <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link href="/api/docs" target="_blank" className="cursor-pointer gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>{locale === "zh" ? "OpenAPI 文档" : "OpenAPI Docs"}</span>
-              <ExternalLink className="w-3 h-3 ml-auto opacity-50" />
-            </Link>
+          <DropdownMenuItem
+            render={<Link href="/api/docs" target="_blank" className="cursor-pointer gap-2" />}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>{locale === "zh" ? "OpenAPI 文档" : "OpenAPI Docs"}</span>
+            <ExternalLink className="w-3 h-3 ml-auto opacity-50" />
           </DropdownMenuItem>
         </DropdownMenuGroup>
 
@@ -266,29 +276,17 @@ export function UserDropdown({ currentUser }: UserDropdownProps) {
 
         {/* Sign Out Action */}
         <DropdownMenuItem
-          asChild
-          className="cursor-pointer text-destructive focus:text-destructive focus:bg-destructive/10 gap-2 w-full"
+          disabled={isLoggingOut}
+          closeOnSelect={false}
+          onSelect={() => handleLogout()}
+          className="cursor-pointer text-destructive data-highlighted:text-destructive data-highlighted:bg-destructive/10 gap-2 w-full"
         >
-          <button
-            type="button"
-            disabled={isLoggingOut}
-            onClick={(e) => {
-              e.preventDefault();
-              handleLogout();
-            }}
-            onSelect={(e) => {
-              e.preventDefault();
-              handleLogout();
-            }}
-            className="flex items-center gap-2 w-full text-left"
-          >
-            {isLoggingOut ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
-            ) : (
-              <LogOut className="w-3.5 h-3.5 shrink-0" />
-            )}
-            <span>{isLoggingOut ? "..." : t.nav.logout}</span>
-          </button>
+          {isLoggingOut ? (
+            <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+          ) : (
+            <LogOut className="w-3.5 h-3.5 shrink-0" />
+          )}
+          <span>{isLoggingOut ? "..." : t.nav.logout}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

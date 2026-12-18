@@ -166,13 +166,9 @@ export async function renderProjectPage({ slug, token, currentUser }: RenderProj
             "This project was removed due to content safety and policy violations. / 该项目因违反平台安全与合规准则已被下架封禁。"}
         </p>
         <div className="flex items-center gap-3">
-          <Button variant="outline" size="sm" asChild>
-            <Link href="/">Back to Showcase / 返回画廊</Link>
-          </Button>
-          <Button variant="default" size="sm" asChild>
-            <a href={createAppealMailtoUrl(project)}>
-              Appeal / 申诉复核
-            </a>
+          <Button variant="outline" size="sm" render={<Link href="/" />}>Back to Showcase / 返回画廊</Button>
+          <Button variant="default" size="sm" render={<a href={createAppealMailtoUrl(project)} />}>
+            Appeal / 申诉复核
           </Button>
         </div>
       </div>
@@ -192,9 +188,7 @@ export async function renderProjectPage({ slug, token, currentUser }: RenderProj
           <br />
           该项目刚刚提交或更新，系统正在进行自动化安全评估，请稍候刷新访问。
         </p>
-        <Button variant="outline" size="sm" asChild>
-          <Link href="/">Explore Other Projects / 浏览其他项目</Link>
-        </Button>
+        <Button variant="outline" size="sm" render={<Link href="/" />}>Explore Other Projects / 浏览其他项目</Button>
       </div>
     );
   }
@@ -212,10 +206,12 @@ export async function renderProjectPage({ slug, token, currentUser }: RenderProj
           <br />
           该 HTML 项目已被所有者设置为完全私有保护，仅创作者登录后可访问。
         </p>
-        <Button variant="outline" size="sm" asChild>
-          <Link href={`/login?from=/p/${project.slug}`}>
-            Sign In to Access / 登录账号访问
-          </Link>
+        <Button
+          variant="outline"
+          size="sm"
+          render={<Link href={`/login?from=/p/${project.slug}`} />}
+        >
+          Sign In to Access / 登录账号访问
         </Button>
       </div>
     );

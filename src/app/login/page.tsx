@@ -942,11 +942,14 @@ export default function LoginPage() {
     <div className="min-h-screen bg-background text-foreground flex flex-col antialiased">
       {/* Top minimal bar with back button & language/theme controls */}
       <header className="w-full px-6 py-4 flex items-center justify-between">
-        <Button variant="ghost" size="sm" asChild className="h-8 text-xs text-muted-foreground hover:text-foreground">
-          <Link href="/" className="gap-1.5">
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{t.auth.backHome}</span>
-          </Link>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="h-8 text-xs text-muted-foreground hover:text-foreground"
+          render={<Link href="/" className="gap-1.5" />}
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>{t.auth.backHome}</span>
         </Button>
 
         <div className="flex items-center gap-1.5">
