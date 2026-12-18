@@ -216,10 +216,12 @@ export default function PricingClient() {
             </ul>
           </div>
 
-          <Button variant="outline" asChild className="w-full h-9 text-sm font-medium border-border hover:bg-muted">
-            <Link href="/workspace/upload">
-              {t.pricing.freePlan.cta}
-            </Link>
+          <Button
+            variant="outline"
+            className="w-full h-9 text-sm font-medium border-border hover:bg-muted"
+            render={<Link href="/workspace/upload" />}
+          >
+            {t.pricing.freePlan.cta}
           </Button>
         </div>
 

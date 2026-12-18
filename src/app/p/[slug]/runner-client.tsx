@@ -136,10 +136,13 @@ export default function RunnerClient({
       <header className="h-12 border-b border-border px-3 sm:px-4 flex items-center justify-between gap-2 shrink-0 bg-background/95 backdrop-blur-xs sticky top-0 z-30">
         {/* Left: Back & Project Title */}
         <div className="flex items-center gap-2 min-w-0">
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground shrink-0" asChild>
-            <Link href="/" title={t.runner.back}>
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-foreground shrink-0"
+            render={<Link href="/" title={t.runner.back} />}
+          >
+            <ArrowLeft className="w-4 h-4" />
           </Button>
 
           <div className="min-w-0 flex items-center gap-2">
@@ -264,10 +267,21 @@ export default function RunnerClient({
             {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
           </Button>
 
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" asChild>
-            <a href={rawUrl} target="_blank" rel="noopener noreferrer" title={t.runner.openNewTab} aria-label={t.runner.openNewTab}>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-foreground"
+            render={
+              <a
+                href={rawUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t.runner.openNewTab}
+                aria-label={t.runner.openNewTab}
+              />
+            }
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
           </Button>
 
           <LanguageToggle />

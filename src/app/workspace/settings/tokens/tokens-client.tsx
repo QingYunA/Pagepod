@@ -103,10 +103,13 @@ export default function TokensClient({ initialTokens, userRole }: TokensClientPr
       {/* Top Bar */}
       <header className="sticky top-0 z-30 w-full border-b border-border bg-background/95 backdrop-blur-xs px-3 sm:px-8 h-12 flex items-center justify-between">
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <Button variant="ghost" size="icon" asChild className="h-8 w-8 text-muted-foreground hover:text-foreground">
-            <Link href="/workspace" prefetch={true}>
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-foreground"
+            render={<Link href="/workspace" prefetch={true} />}
+          >
+            <ArrowLeft className="w-4 h-4" />
           </Button>
           <div className="flex items-center gap-1.5 sm:gap-2">
             <Key className="w-4 h-4 text-foreground shrink-0" />
@@ -128,12 +131,15 @@ export default function TokensClient({ initialTokens, userRole }: TokensClientPr
           <LanguageToggle />
           <ThemeToggle />
           <div className="h-4 w-px bg-border mx-1" />
-          <Button variant="outline" size="sm" asChild className="h-8 px-3 text-xs gap-1.5 border-border">
-            <Link href="/api/docs" target="_blank">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>{t.tokens.interactiveDocs}</span>
-              <ExternalLink className="w-3 h-3 text-muted-foreground" />
-            </Link>
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-8 px-3 text-xs gap-1.5 border-border"
+            render={<Link href="/api/docs" target="_blank" />}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>{t.tokens.interactiveDocs}</span>
+            <ExternalLink className="w-3 h-3 text-muted-foreground" />
           </Button>
         </div>
       </header>
@@ -152,13 +158,11 @@ export default function TokensClient({ initialTokens, userRole }: TokensClientPr
           <Button
             variant="ghost"
             size="sm"
-            asChild
             className="h-8 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+            render={<Link href="/workspace/settings" />}
           >
-            <Link href="/workspace/settings">
-              <ShieldCheck className="w-3.5 h-3.5 mr-1.5" />
-              <span>{t.tokens.tabSecurity}</span>
-            </Link>
+            <ShieldCheck className="w-3.5 h-3.5 mr-1.5" />
+            <span>{t.tokens.tabSecurity}</span>
           </Button>
           <Button
             variant="secondary"

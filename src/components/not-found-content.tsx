@@ -16,9 +16,7 @@ export function NotFoundContent() {
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
         {t.notFound.description}
       </p>
-      <Button asChild className="mt-6 h-9 text-sm">
-        <Link href="/">{t.notFound.backHome}</Link>
-      </Button>
+      <Button className="mt-6 h-9 text-sm" render={<Link href="/" />}>{t.notFound.backHome}</Button>
     </main>
   );
 }

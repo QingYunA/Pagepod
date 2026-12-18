@@ -27,7 +27,8 @@ import {
 } from "lucide-react";
 import type { PublicProjectCard } from "@/lib/public-project";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Badge, badgeVariants } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
@@ -308,18 +309,19 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
           <div className="flex items-center gap-1.5">
             <Select
               value={sortBy}
-              onChange={(e) => {
-                setSortBy(e.target.value as any);
+              onValueChange={(value) => {
+                setSortBy(value as any);
                 setVisibleCount(PAGE_SIZE);
               }}
+              options={[
+                { value: "trending", label: t.gallery.sortTrending },
+                { value: "newest", label: t.gallery.sortNewest },
+                { value: "views", label: t.gallery.sortViews },
+                { value: "alpha", label: t.gallery.sortAlpha },
+              ]}
               className="w-auto h-9 text-xs sm:text-sm bg-muted/20 border-border py-1 px-3"
               aria-label={t.gallery.sortBy}
-            >
-              <option value="trending">{t.gallery.sortTrending}</option>
-              <option value="newest">{t.gallery.sortNewest}</option>
-              <option value="views">{t.gallery.sortViews}</option>
-              <option value="alpha">{t.gallery.sortAlpha}</option>
-            </Select>
+            />
           </div>
 
           <span className="text-xs sm:text-sm text-muted-foreground hidden lg:inline whitespace-nowrap">
@@ -368,27 +370,21 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
             </Badge>
           ) : (
             allTags.slice(0, 8).map((tag) => (
-              <Badge
+              <button
                 key={tag}
-                variant="outline"
-                role="button"
-                tabIndex={0}
+                type="button"
                 aria-pressed={selectedTag === tag}
-                className="cursor-pointer hover:bg-muted/60 transition-colors text-muted-foreground px-2.5 py-1 text-xs"
+                className={cn(
+                  badgeVariants({ variant: "outline" }),
+                  "cursor-pointer hover:bg-muted/60 text-muted-foreground px-2.5 py-1"
+                )}
                 onClick={() => {
                   setSelectedTag(tag);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelectedTag(tag);
-                    setVisibleCount(PAGE_SIZE);
-                  }
-                }}
               >
                 #{tag}
-              </Badge>
+              </button>
             ))
           )}
         </div>
@@ -407,9 +403,12 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                 {t.gallery.noProjectsDesc}
               </p>
             </div>
-            <Button asChild size="default" variant="outline" className="mt-3">
-              <Link href="/workspace/upload">{t.gallery.uploadNow}</Link>
-            </Button>
+            <Button
+              size="default"
+              variant="outline"
+              className="mt-3"
+              render={<Link href="/workspace/upload" />}
+            >{t.gallery.uploadNow}</Button>
           </CardContent>
         </Card>
       ) : viewMode === "grid" ? (
@@ -486,27 +485,21 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                 {Array.isArray(p.tags) && p.tags.length > 0 && (
                   <CardContent className="p-4 pt-0 pb-3 flex flex-wrap gap-1.5">
                     {p.tags.slice(0, 4).map((tag) => (
-                      <Badge
+                      <button
                         key={tag}
-                        variant="subtle"
-                        role="button"
-                        tabIndex={0}
+                        type="button"
                         aria-label={locale === "zh" ? `按标签 #${tag} 筛选` : `Filter by tag #${tag}`}
-                        className="text-xs px-2 py-0.5 cursor-pointer hover:bg-muted"
+                        className={cn(
+                          badgeVariants({ variant: "subtle" }),
+                          "px-2 py-0.5 cursor-pointer hover:bg-muted"
+                        )}
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedTag(tag);
                         }}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            setSelectedTag(tag);
-                          }
-                        }}
                       >
                         #{tag}
-                      </Badge>
+                      </button>
                     ))}
                     {p.tags.length > 4 && (
                       <span className="text-xs text-muted-foreground self-center">
@@ -536,10 +529,13 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                     </span>
                   </div>
 
-                  <Button variant="ghost" size="sm" asChild className="h-8 px-3 text-xs font-medium">
-                    <Link href={`/p/${p.slug}`}>
-                      {t.gallery.openDirect} <ExternalLink className="w-3.5 h-3.5 ml-1" />
-                    </Link>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 px-3 text-xs font-medium"
+                    render={<Link href={`/p/${p.slug}`} />}
+                  >
+                    {t.gallery.openDirect} <ExternalLink className="w-3.5 h-3.5 ml-1" />
                   </Button>
                 </CardFooter>
               </Card>
@@ -598,11 +594,14 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <Button variant="default" size="sm" className="h-8 text-xs gap-1.5 px-3" asChild>
-                      <Link href={`/p/${p.slug}`}>
-                        <Play className="w-3.5 h-3.5 fill-current" />
-                        <span>{t.gallery.openRunner}</span>
-                      </Link>
+                    <Button
+                      variant="default"
+                      size="sm"
+                      className="h-8 text-xs gap-1.5 px-3"
+                      render={<Link href={`/p/${p.slug}`} />}
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>{t.gallery.openRunner}</span>
                     </Button>
                   </div>
                 </div>

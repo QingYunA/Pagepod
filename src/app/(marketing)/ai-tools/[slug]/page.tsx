@@ -155,15 +155,15 @@ export default async function AiToolDetailPage({ params }: AiToolPageProps) {
           ))}
         </ol>
         <div className="flex flex-wrap items-center gap-3">
-          <Button asChild className="h-9 text-sm font-medium">
-            <Link href="/">
-              <Upload className="w-4 h-4 mr-1.5" />
-              Upload your HTML page
-            </Link>
+          <Button className="h-9 text-sm font-medium" render={<Link href="/" />}>
+            <Upload className="w-4 h-4 mr-1.5" />
+            Upload your HTML page
           </Button>
-          <Button asChild variant="outline" className="h-9 text-sm font-medium">
-            <Link href="/explore/creative">See creative examples</Link>
-          </Button>
+          <Button
+            variant="outline"
+            className="h-9 text-sm font-medium"
+            render={<Link href="/explore/creative" />}
+          >See creative examples</Button>
         </div>
       </section>
 

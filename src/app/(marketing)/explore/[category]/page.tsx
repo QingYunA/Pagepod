@@ -179,10 +179,12 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
             </p>
           </div>
 
-          <Button asChild size="sm" className="h-9 text-sm shrink-0 font-medium">
-            <Link href="/workspace/upload">
-              Upload in {category}
-            </Link>
+          <Button
+            size="sm"
+            className="h-9 text-sm shrink-0 font-medium"
+            render={<Link href="/workspace/upload" />}
+          >
+            Upload in {category}
           </Button>
         </div>
 

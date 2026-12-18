@@ -1,20 +1,19 @@
 import * as React from "react";
+import { Label as LabelPrimitive } from "@ui-sdk/react/label";
 import { cn } from "@/lib/utils";
 
-export type LabelProps = React.LabelHTMLAttributes<HTMLLabelElement>;
+export type LabelProps = React.ComponentProps<typeof LabelPrimitive>;
 
-const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
-  ({ className, ...props }, ref) => (
-    <label
-      ref={ref}
+function Label({ className, ...props }: LabelProps) {
+  return (
+    <LabelPrimitive
       className={cn(
         "text-xs font-medium text-foreground leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
         className
       )}
       {...props}
     />
-  )
-);
-Label.displayName = "Label";
+  );
+}
 
 export { Label };

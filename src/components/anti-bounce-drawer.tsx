@@ -105,11 +105,14 @@ export function AntiBounceDrawer({
                 <span>{copied ? t.runner.copied : t.runner.copyLink}</span>
               </Button>
 
-              <Button asChild size="sm" variant="secondary" className="h-9 text-sm gap-1.5">
-                <Link href={`/explore/${project.category}`}>
-                  <span>{t.nav.explore}</span>
-                  <ExternalLink className="w-3.5 h-3.5 ml-0.5" />
-                </Link>
+              <Button
+                size="sm"
+                variant="secondary"
+                className="h-9 text-sm gap-1.5"
+                render={<Link href={`/explore/${project.category}`} />}
+              >
+                <span>{t.nav.explore}</span>
+                <ExternalLink className="w-3.5 h-3.5 ml-0.5" />
               </Button>
             </div>
           </div>

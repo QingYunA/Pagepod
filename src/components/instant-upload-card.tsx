@@ -565,20 +565,25 @@ export function InstantUploadCard({ initialLocale }: { initialLocale?: Locale })
                   </>
                 )}
               </Button>
-              <Button variant="outline" size="default" className="sm:flex-1" asChild>
-                <a
-                  href={uploadedResult.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => {
+              <Button
+                variant="outline"
+                size="default"
+                className="sm:flex-1"
+                render={
+                  <a
+                    href={uploadedResult.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => {
                     trackEvent("drop_html_open_runner", {
                       visibility: uploadedResult.visibility || "unlisted",
                     });
                   }}
-                >
-                  {isZh ? "在线运行" : "Run Online"}
-                  <ExternalLink className="w-4 h-4 ml-1.5" />
-                </a>
+                  />
+                }
+              >
+                {isZh ? "在线运行" : "Run Online"}
+                <ExternalLink className="w-4 h-4 ml-1.5" />
               </Button>
             </div>
 
@@ -611,17 +616,22 @@ export function InstantUploadCard({ initialLocale }: { initialLocale?: Locale })
                       : "The management token is stored only in this browser. Sign in to save this page permanently to your workspace."}
                   </p>
                 </div>
-                <Button variant="outline" size="sm" className="h-8 text-xs w-full sm:w-auto" asChild>
-                  <Link
-                    href="/login?tab=signup"
-                    onClick={() => {
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-8 text-xs w-full sm:w-auto"
+                  render={
+                    <Link
+                      href="/login?tab=signup"
+                      onClick={() => {
                       trackEvent("drop_html_claim_cta", {
                         visibility: uploadedResult.visibility || "unlisted",
                       });
                     }}
-                  >
-                    {isZh ? "登录认领" : "Sign in to keep it"}
-                  </Link>
+                    />
+                  }
+                >
+                  {isZh ? "登录认领" : "Sign in to keep it"}
                 </Button>
               </div>
             )}

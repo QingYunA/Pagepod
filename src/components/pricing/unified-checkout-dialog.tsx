@@ -388,11 +388,16 @@ export default function UnifiedCheckoutDialog({
             </DialogHeader>
 
             <div className="pt-2 flex flex-col gap-2">
-              <Button asChild className="w-full h-9 text-sm font-medium gap-2">
-                <Link href={`/login?from=${encodeURIComponent(`/pricing?tier=${planTier}`)}`}>
-                  <span>{isZh ? "立即登录 / 注册" : "Sign In / Register"}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+              <Button
+                className="w-full h-9 text-sm font-medium gap-2"
+                render={
+                  <Link
+                    href={`/login?from=${encodeURIComponent(`/pricing?tier=${planTier}`)}`}
+                  />
+                }
+              >
+                <span>{isZh ? "立即登录 / 注册" : "Sign In / Register"}</span>
+                <ArrowRight className="w-4 h-4" />
               </Button>
               <Button
                 variant="ghost"
@@ -421,11 +426,12 @@ export default function UnifiedCheckoutDialog({
             </div>
 
             <div className="pt-2 flex flex-col gap-2">
-              <Button asChild className="w-full h-9 text-sm font-medium gap-2">
-                <Link href="/workspace">
-                  <span>{isZh ? "进入我的工作台" : "Go to Workspace"}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+              <Button
+                className="w-full h-9 text-sm font-medium gap-2"
+                render={<Link href="/workspace" />}
+              >
+                <span>{isZh ? "进入我的工作台" : "Go to Workspace"}</span>
+                <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>
@@ -491,7 +497,7 @@ export default function UnifiedCheckoutDialog({
               }}
               className="w-full pt-1"
             >
-              <TabsList className="grid grid-cols-2 w-full h-9">
+              <TabsList aria-label={isZh ? "支付方式" : "Payment method"} className="grid grid-cols-2 w-full h-9">
                 <TabsTrigger value="waffo" className="text-xs gap-1.5 flex items-center justify-center">
                   <CreditCard className="w-3.5 h-3.5" />
                   <span>{isZh ? "银行卡 / 快捷支付" : "Card / Global Pay"}</span>

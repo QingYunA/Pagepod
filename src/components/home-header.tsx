@@ -194,23 +194,23 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
           <Button
             variant="ghost"
             size="sm"
-            asChild
             className="h-9 text-sm text-muted-foreground hover:text-foreground hidden sm:inline-flex px-3"
+            render={
+              <a
+                href="https://github.com/QingYunA/html-manager"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
           >
-            <a
-              href="https://github.com/QingYunA/html-manager"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg className="w-4 h-4 mr-1.5 fill-current" viewBox="0 0 24 24">
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                />
-              </svg>
-              <span className="hidden lg:inline">GitHub</span>
-            </a>
+            <svg className="w-4 h-4 mr-1.5 fill-current" viewBox="0 0 24 24">
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+              />
+            </svg>
+            <span className="hidden lg:inline">GitHub</span>
           </Button>
 
           {/* Language & Theme switchers */}
@@ -223,13 +223,11 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
           {/* Publish Action Button (Desktop & Tablet) */}
           <Button
             size="sm"
-            asChild
             className="h-9 text-sm font-medium hidden sm:inline-flex px-3.5"
+            render={<Link href="/workspace/upload" prefetch={true} />}
           >
-            <Link href="/workspace/upload" prefetch={true}>
-              <Plus className="w-4 h-4 mr-1" />
-              <span>{t.nav.publish}</span>
-            </Link>
+            <Plus className="w-4 h-4 mr-1" />
+            <span>{t.nav.publish}</span>
           </Button>
 
           {/* Dynamic Login / User Status */}
@@ -243,22 +241,18 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                asChild
                 className="h-9 text-sm font-medium px-3 sm:px-3.5"
+                render={<Link href="/login" prefetch={true} />}
               >
-                <Link href="/login" prefetch={true}>
-                  {t.nav.login}
-                </Link>
+                {t.nav.login}
               </Button>
               <Button
                 variant="outline"
                 size="sm"
-                asChild
                 className="h-9 text-sm font-medium hidden sm:inline-flex px-3.5"
+                render={<Link href="/login?tab=signup" prefetch={true} />}
               >
-                <Link href="/login?tab=signup" prefetch={true}>
-                  {t.nav.signup}
-                </Link>
+                {t.nav.signup}
               </Button>
             </div>
           )}
@@ -266,21 +260,23 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
           {/* Mobile Navigation Dropdown Menu (Screen < 768px) */}
           <div className="md:hidden">
             <DropdownMenu open={mobileMenuOpen} onOpenChange={setMobileMenuOpen} modal={false}>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-9 w-9 text-muted-foreground hover:text-foreground"
-                  aria-label={locale === "zh" ? "打开导航菜单" : "Open navigation menu"}
-                >
-                  <Menu className="w-4 h-4" />
-                </Button>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-9 w-9 text-muted-foreground hover:text-foreground"
+                    aria-label={locale === "zh" ? "打开导航菜单" : "Open navigation menu"}
+                  />
+                }
+              >
+                <Menu className="w-4 h-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
                 sideOffset={8}
                 className="w-52 p-1.5"
-                onCloseAutoFocus={(e) => e.preventDefault()}
+                finalFocus="none"
               >
                 <DropdownMenuGroup>
                   {navItems.map((item) => {
@@ -289,7 +285,6 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
                     return (
                       <DropdownMenuItem
                         key={item.href}
-                        asChild
                         className={isActive ? "bg-muted font-semibold" : ""}
                         onClick={(e) => {
                           setMobileMenuOpen(false);
@@ -299,23 +294,24 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
                             setCurrentHash("");
                           }
                         }}
+                        render={
+                          <Link
+                            href={item.href}
+                            prefetch={true}
+                            className="flex items-center gap-2.5 w-full cursor-pointer py-1.5"
+                          />
+                        }
                       >
-                        <Link
-                          href={item.href}
-                          prefetch={true}
-                          className="flex items-center gap-2.5 w-full cursor-pointer py-1.5"
-                        >
-                          <Icon className="w-4 h-4 opacity-70" />
-                          <span className="flex-1">{item.label}</span>
-                          {item.badge && (
-                            <Badge
-                              variant="outline"
-                              className="px-1.5 py-0 h-4 text-xs font-mono font-medium border-border bg-muted/80 text-foreground"
-                            >
-                              {item.badge}
-                            </Badge>
-                          )}
-                        </Link>
+                        <Icon className="w-4 h-4 opacity-70" />
+                        <span className="flex-1">{item.label}</span>
+                        {item.badge && (
+                          <Badge
+                            variant="outline"
+                            className="px-1.5 py-0 h-4 text-xs font-mono font-medium border-border bg-muted/80 text-foreground"
+                          >
+                            {item.badge}
+                          </Badge>
+                        )}
                       </DropdownMenuItem>
                     );
                   })}
@@ -325,37 +321,37 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
 
                 <DropdownMenuGroup>
                   <DropdownMenuItem
-                    asChild
                     onClick={() => setMobileMenuOpen(false)}
+                    render={
+                      <Link
+                        href="/workspace/upload"
+                        prefetch={true}
+                        className="flex items-center gap-2.5 w-full cursor-pointer py-1.5 font-medium"
+                      />
+                    }
                   >
-                    <Link
-                      href="/workspace/upload"
-                      prefetch={true}
-                      className="flex items-center gap-2.5 w-full cursor-pointer py-1.5 font-medium"
-                    >
-                      <Plus className="w-4 h-4 text-primary" />
-                      <span>{t.nav.publish}</span>
-                    </Link>
+                    <Plus className="w-4 h-4 text-primary" />
+                    <span>{t.nav.publish}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem
-                    asChild
                     onClick={() => setMobileMenuOpen(false)}
+                    render={
+                      <a
+                        href="https://github.com/QingYunA/html-manager"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2.5 w-full cursor-pointer py-1.5 text-muted-foreground"
+                      />
+                    }
                   >
-                    <a
-                      href="https://github.com/QingYunA/html-manager"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2.5 w-full cursor-pointer py-1.5 text-muted-foreground"
-                    >
-                      <svg className="w-4 h-4 fill-current opacity-70" viewBox="0 0 24 24">
-                        <path
-                          fillRule="evenodd"
-                          clipRule="evenodd"
-                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                        />
-                      </svg>
-                      <span>GitHub</span>
-                    </a>
+                    <svg className="w-4 h-4 fill-current opacity-70" viewBox="0 0 24 24">
+                      <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                      />
+                    </svg>
+                    <span>GitHub</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
 
@@ -364,28 +360,28 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
                       <DropdownMenuItem
-                        asChild
                         onClick={() => setMobileMenuOpen(false)}
+                        render={
+                          <Link
+                            href="/login"
+                            prefetch={true}
+                            className="flex items-center gap-2.5 w-full cursor-pointer py-1.5"
+                          />
+                        }
                       >
-                        <Link
-                          href="/login"
-                          prefetch={true}
-                          className="flex items-center gap-2.5 w-full cursor-pointer py-1.5"
-                        >
-                          <span>{t.nav.login}</span>
-                        </Link>
+                        <span>{t.nav.login}</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem
-                        asChild
                         onClick={() => setMobileMenuOpen(false)}
+                        render={
+                          <Link
+                            href="/login?tab=signup"
+                            prefetch={true}
+                            className="flex items-center gap-2.5 w-full cursor-pointer py-1.5"
+                          />
+                        }
                       >
-                        <Link
-                          href="/login?tab=signup"
-                          prefetch={true}
-                          className="flex items-center gap-2.5 w-full cursor-pointer py-1.5"
-                        >
-                          <span>{t.nav.signup}</span>
-                        </Link>
+                        <span>{t.nav.signup}</span>
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                   </>

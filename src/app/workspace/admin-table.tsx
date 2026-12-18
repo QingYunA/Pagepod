@@ -657,11 +657,13 @@ export default function AdminTable({
             </div>
 
             {/* Context-aware Upload Button */}
-            <Button size="sm" asChild className="h-9 px-3.5 text-sm gap-1.5 shrink-0 self-start sm:self-auto">
-              <Link href={uploadHref}>
-                <Plus className="w-4 h-4" />
-                <span>{t.gallery.uploadNow}</span>
-              </Link>
+            <Button
+              size="sm"
+              className="h-9 px-3.5 text-sm gap-1.5 shrink-0 self-start sm:self-auto"
+              render={<Link href={uploadHref} />}
+            >
+              <Plus className="w-4 h-4" />
+              <span>{t.gallery.uploadNow}</span>
             </Button>
           </div>
 
@@ -723,13 +725,14 @@ export default function AdminTable({
               <Select
                 aria-label={t.gallery.sortBy}
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as "newest" | "views" | "alpha")}
+                onValueChange={(value) => setSortBy(value as "newest" | "views" | "alpha")}
+                options={[
+                  { value: "newest", label: t.gallery.sortNewest },
+                  { value: "views", label: t.gallery.sortViews },
+                  { value: "alpha", label: t.gallery.sortAlpha },
+                ]}
                 className="text-xs h-7 px-2 py-0.5 bg-muted/20 border-border w-auto"
-              >
-                <option value="newest">{t.gallery.sortNewest}</option>
-                <option value="views">{t.gallery.sortViews}</option>
-                <option value="alpha">{t.gallery.sortAlpha}</option>
-              </Select>
+              />
 
               {/* View Mode Toggle */}
               <div className="flex items-center border border-border rounded-md p-0.5 bg-muted/20">
@@ -764,7 +767,7 @@ export default function AdminTable({
                     <th className="py-2.5 px-3 w-8 text-center">
                       <Checkbox
                         checked={isAllSelected}
-                        onChange={handleToggleSelectAll}
+                        onCheckedChange={handleToggleSelectAll}
                         aria-label={t.workspace.selectAll}
                       />
                     </th>
@@ -807,7 +810,7 @@ export default function AdminTable({
                           <td className="py-2.5 px-3 text-center">
                             <Checkbox
                               checked={isSelected}
-                              onChange={() => handleToggleSelect(item.id)}
+                              onCheckedChange={() => handleToggleSelect(item.id)}
                               aria-label={t.workspace.selectItem.replace("{title}", item.title)}
                             />
                           </td>
@@ -938,14 +941,15 @@ export default function AdminTable({
                             <Select
                               aria-label={t.workspace.tableHeaderVisibility}
                               value={item.visibility}
-                              onChange={(e) =>
-                                handleUpdateVisibility(item.id, e.target.value as "public" | "private")
+                              onValueChange={(value) =>
+                                handleUpdateVisibility(item.id, value as "public" | "private")
                               }
+                              options={[
+                                { value: "public", label: t.workspace.visibilityPublic },
+                                { value: "private", label: t.workspace.visibilityPrivate },
+                              ]}
                               className="text-xs h-7 px-2 py-0.5 max-w-[100px]"
-                            >
-                              <option value="public">{t.workspace.visibilityPublic}</option>
-                              <option value="private">{t.workspace.visibilityPrivate}</option>
-                            </Select>
+                            />
                           </td>
 
                           {/* Created Time */}
@@ -960,13 +964,11 @@ export default function AdminTable({
                                 <Button
                                   variant="ghost"
                                   size="icon"
-                                  asChild
                                   className="h-6 w-6 text-amber-500 hover:text-amber-600"
                                   title={t.workspace.appealReview}
+                                  render={<a href={createAppealMailtoUrl(item)} />}
                                 >
-                                  <a href={createAppealMailtoUrl(item)}>
-                                    <HelpCircle className="w-3 h-3" />
-                                  </a>
+                                  <HelpCircle className="w-3 h-3" />
                                 </Button>
                               )}
 
@@ -1003,11 +1005,14 @@ export default function AdminTable({
                                 variant="ghost"
                                 size="icon"
                                 className="h-6 w-6 text-muted-foreground hover:text-foreground"
-                                asChild
+                                render={
+                                  <Link
+                                    href={`/workspace/projects/${item.id}/edit`}
+                                    title={t.workspace.editCodeOnline}
+                                  />
+                                }
                               >
-                                <Link href={`/workspace/projects/${item.id}/edit`} title={t.workspace.editCodeOnline}>
-                                  <Edit3 className="w-3 h-3" />
-                                </Link>
+                                <Edit3 className="w-3 h-3" />
                               </Button>
 
                               <Button
@@ -1075,8 +1080,8 @@ export default function AdminTable({
                         <div className="absolute top-2.5 left-2.5 z-30">
                           <Checkbox
                             checked={isSelected}
-                            onChange={() => handleToggleSelect(item.id)}
-                            className="bg-black/60 border-neutral-400 data-[state=checked]:bg-foreground"
+                            onCheckedChange={() => handleToggleSelect(item.id)}
+                            className="bg-black/60 border-neutral-400 data-checked:bg-foreground"
                           />
                         </div>
 
@@ -1151,12 +1156,13 @@ export default function AdminTable({
                           <Select
                             aria-label={t.workspace.tableHeaderVisibility}
                             value={item.visibility}
-                            onChange={(e) => handleUpdateVisibility(item.id, e.target.value as "public" | "private")}
+                            onValueChange={(value) => handleUpdateVisibility(item.id, value as "public" | "private")}
+                            options={[
+                              { value: "public", label: t.workspace.visibilityPublicOption },
+                              { value: "private", label: t.workspace.visibilityPrivateOption },
+                            ]}
                             className="text-xs h-8 px-2.5 py-1 max-w-[120px]"
-                          >
-                            <option value="public">{t.workspace.visibilityPublicOption}</option>
-                            <option value="private">{t.workspace.visibilityPrivateOption}</option>
-                          </Select>
+                          />
 
                           <div className="flex items-center gap-0.5">
                             <Button
@@ -1177,11 +1183,14 @@ export default function AdminTable({
                               variant="ghost"
                               size="icon"
                               className="h-7 w-7 text-muted-foreground hover:text-foreground"
-                              asChild
+                              render={
+                                <Link
+                                  href={`/workspace/projects/${item.id}/edit`}
+                                  title={t.workspace.editCodeOnline}
+                                />
+                              }
                             >
-                              <Link href={`/workspace/projects/${item.id}/edit`} title={t.workspace.editCodeOnline}>
-                                <Edit3 className="w-3.5 h-3.5" />
-                              </Link>
+                              <Edit3 className="w-3.5 h-3.5" />
                             </Button>
 
                             <Button

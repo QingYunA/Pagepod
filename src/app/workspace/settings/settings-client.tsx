@@ -251,12 +251,10 @@ export default function SettingsClient({
           <Button
             variant="ghost"
             size="icon"
-            asChild
             className="h-8 w-8 text-muted-foreground hover:text-foreground"
+            render={<Link href="/workspace" prefetch={true} />}
           >
-            <Link href="/workspace" prefetch={true}>
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
+            <ArrowLeft className="w-4 h-4" />
           </Button>
           <div className="flex items-center gap-1.5 sm:gap-2">
             <ShieldCheck className="w-4 h-4 text-foreground shrink-0" />
@@ -282,14 +280,12 @@ export default function SettingsClient({
           <Button
             variant="outline"
             size="sm"
-            asChild
             className="h-8 px-3 text-xs gap-1.5 border-border"
+            render={<Link href="/api/docs" target="_blank" />}
           >
-            <Link href="/api/docs" target="_blank">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>{t.settings.interactiveDocs}</span>
-              <ExternalLink className="w-3 h-3 text-muted-foreground" />
-            </Link>
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>{t.settings.interactiveDocs}</span>
+            <ExternalLink className="w-3 h-3 text-muted-foreground" />
           </Button>
         </div>
       </header>
@@ -319,13 +315,11 @@ export default function SettingsClient({
           <Button
             variant="ghost"
             size="sm"
-            asChild
             className="h-8 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+            render={<Link href="/workspace/settings/tokens" />}
           >
-            <Link href="/workspace/settings/tokens">
-              <Key className="w-3.5 h-3.5 mr-1.5" />
-              <span>{t.settings.tabTokens}</span>
-            </Link>
+            <Key className="w-3.5 h-3.5 mr-1.5" />
+            <span>{t.settings.tabTokens}</span>
           </Button>
         </div>
 
@@ -524,15 +518,17 @@ export default function SettingsClient({
                   <span>{t.settings.plan.lifetimeNotice}</span>
                 </div>
                 {user.planTier !== "pro" && (
-                  <Button size="sm" asChild className="h-9 text-sm gap-1.5 shadow-sm self-start sm:self-auto">
-                    <Link href="/pricing">
-                      <span>
-                        {user.planTier === "lite"
-                          ? t.settings.plan.upgradeToPro
-                          : t.settings.plan.upgradePlan}
-                      </span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                  <Button
+                    size="sm"
+                    className="h-9 text-sm gap-1.5 shadow-sm self-start sm:self-auto"
+                    render={<Link href="/pricing" />}
+                  >
+                    <span>
+                      {user.planTier === "lite"
+                        ? t.settings.plan.upgradeToPro
+                        : t.settings.plan.upgradePlan}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Button>
                 )}
               </div>

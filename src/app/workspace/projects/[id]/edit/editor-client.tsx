@@ -165,10 +165,13 @@ export default function ProjectEditorClient({ project, initialCode, isAdmin = fa
       {/* Top Header */}
       <header className="h-12 border-b border-border bg-background/95 backdrop-blur-xs px-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" asChild>
-            <Link href="/workspace" prefetch={true}>
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-foreground"
+            render={<Link href="/workspace" prefetch={true} />}
+          >
+            <ArrowLeft className="w-4 h-4" />
           </Button>
           <div className="flex items-center gap-2">
             <span className="text-sm font-semibold text-foreground max-w-xs truncate">
@@ -204,12 +207,15 @@ export default function ProjectEditorClient({ project, initialCode, isAdmin = fa
           <ThemeToggle />
           <div className="h-4 w-px bg-border mx-1" />
 
-          <Button variant="outline" size="sm" asChild className="h-8 px-3 text-xs font-medium">
-            <Link href={`/p/${project.slug}`} target="_blank">
-              <Eye className="w-3.5 h-3.5 mr-1" />
-              <span>{t.editor.openInRunner}</span>
-              <ExternalLink className="w-3 h-3 ml-1" />
-            </Link>
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-8 px-3 text-xs font-medium"
+            render={<Link href={`/p/${project.slug}`} target="_blank" />}
+          >
+            <Eye className="w-3.5 h-3.5 mr-1" />
+            <span>{t.editor.openInRunner}</span>
+            <ExternalLink className="w-3 h-3 ml-1" />
           </Button>
 
           <Button
@@ -417,16 +423,17 @@ export default function ProjectEditorClient({ project, initialCode, isAdmin = fa
                     <Select
                       id="edit-folder"
                       value={folderId || ""}
-                      onChange={(e) => setFolderId(e.target.value ? e.target.value : null)}
+                      onValueChange={(value) => setFolderId(value ? value : null)}
+                      options={[
+                        { value: "", label: t.workspace.rootFolderOption },
+                        ...buildIndentedFolderList(folders).map((f) => ({
+                          value: f.id,
+                          label: f.name,
+                          depth: f.depth,
+                        })),
+                      ]}
                       className="text-sm h-9 px-3 py-1 bg-muted/20 border-border w-52"
-                    >
-                      <option value="">{t.workspace.rootFolderOption}</option>
-                      {buildIndentedFolderList(folders).map((f) => (
-                        <option key={f.id} value={f.id}>
-                          {"\u00A0\u00A0".repeat(f.depth)}{f.depth > 0 ? "└─ " : ""}{f.name}
-                        </option>
-                      ))}
-                    </Select>
+                    />
                     <span className="text-xs text-muted-foreground">
                       {t.workspace.selectTargetFolder}
                     </span>
@@ -441,13 +448,14 @@ export default function ProjectEditorClient({ project, initialCode, isAdmin = fa
                     <Select
                       id="edit-language"
                       value={language}
-                      onChange={(e) => setLanguage(e.target.value as "zh" | "en" | "other")}
+                      onValueChange={(value) => setLanguage(value as "zh" | "en" | "other")}
+                      options={[
+                        { value: "zh", label: t.workspace.langZh },
+                        { value: "en", label: t.workspace.langEn },
+                        { value: "other", label: t.workspace.langOther },
+                      ]}
                       className="text-sm h-9 px-3 py-1 bg-muted/20 border-border w-48"
-                    >
-                      <option value="zh">{t.workspace.langZh}</option>
-                      <option value="en">{t.workspace.langEn}</option>
-                      <option value="other">{t.workspace.langOther}</option>
-                    </Select>
+                    />
                     <span className="text-xs text-muted-foreground">
                       {t.workspace.languageHint}
                     </span>
@@ -501,21 +509,22 @@ export default function ProjectEditorClient({ project, initialCode, isAdmin = fa
                     <Select
                       id="edit-visibility"
                       value={visibility}
-                      onChange={(e) => {
-                        setVisibility(e.target.value as "public" | "private");
+                      onValueChange={(value) => {
+                        setVisibility(value as "public" | "private");
                       }}
+                      options={[
+                        { value: "public", label: t.workspace.visibilityPublicOption },
+                        { value: "private", label: t.workspace.visibilityPrivateOption },
+                      ]}
                       className="h-9 text-sm"
-                    >
-                      <option value="public">{t.workspace.visibilityPublicOption}</option>
-                      <option value="private">{t.workspace.visibilityPrivateOption}</option>
-                    </Select>
+                    />
                   </div>
 
                   <div className="flex flex-col justify-end gap-2">
                     <label className="flex items-center gap-2.5 h-9 cursor-pointer select-none">
                       <Checkbox
                         checked={isPinned}
-                        onChange={(e) => setIsPinned(e.target.checked)}
+                        onCheckedChange={setIsPinned}
                       />
                       <span className="text-sm text-foreground font-medium">
                         {t.workspace.workspacePinLabel}
@@ -526,7 +535,7 @@ export default function ProjectEditorClient({ project, initialCode, isAdmin = fa
                       <label className="flex items-center gap-2.5 h-9 cursor-pointer select-none">
                         <Checkbox
                           checked={isGlobalPinned}
-                          onChange={(e) => setIsGlobalPinned(e.target.checked)}
+                          onCheckedChange={setIsGlobalPinned}
                         />
                         <span className="text-sm text-foreground font-medium flex items-center gap-1.5">
                           <Globe className="w-4 h-4 text-foreground" />
@@ -571,7 +580,7 @@ export default function ProjectEditorClient({ project, initialCode, isAdmin = fa
                       <label className="flex items-start gap-2.5 cursor-pointer select-none pt-1">
                         <Checkbox
                           checked={isWhiteLabel}
-                          onChange={(e) => setIsWhiteLabel(e.target.checked)}
+                          onCheckedChange={setIsWhiteLabel}
                         />
                         <div>
                           <span className="text-sm text-foreground font-medium block">
