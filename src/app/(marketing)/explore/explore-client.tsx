@@ -240,7 +240,7 @@ export default function ExploreClient({ projects }: ExploreClientProps) {
 
         {filteredProjects.length === 0 ? (
           <div className="text-center py-16 border border-dashed border-border rounded-xl">
-            <Compass className="w-8 h-8 text-muted-foreground/50 mx-auto mb-3" />
+            <Compass className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
             <p className="text-sm text-muted-foreground mb-4">
               {locale === "zh" ? "当前暂无公开项目" : "No public projects yet"}
             </p>

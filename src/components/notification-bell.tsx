@@ -182,7 +182,7 @@ export function NotificationBell() {
                     <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
                       {notif.message}
                     </p>
-                    <p className="text-xs text-muted-foreground/70 font-mono">
+                    <p className="text-xs text-muted-foreground font-mono">
                       {new Date(notif.createdAt).toLocaleDateString()}{" "}
                       {new Date(notif.createdAt).toLocaleTimeString([], {
                         hour: "2-digit",

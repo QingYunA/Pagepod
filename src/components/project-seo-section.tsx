@@ -111,13 +111,13 @@ export function ProjectSeoSection({
           <Link href="/" className="hover:text-foreground transition-colors">
             {labels.home}
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/60" />
+          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
           <Link href="/explore" className="hover:text-foreground transition-colors">
             {labels.explore}
           </Link>
           {project.category && (
             <>
-              <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/60" />
+              <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
               <Link
                 href={`/explore/${project.category}`}
                 className="hover:text-foreground transition-colors font-medium capitalize"
@@ -126,7 +126,7 @@ export function ProjectSeoSection({
               </Link>
             </>
           )}
-          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/60" />
+          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
           <span className="text-foreground font-medium truncate max-w-[220px]">
             {project.title}
           </span>

@@ -89,6 +89,10 @@ const FORBIDDEN_TAILWIND_PATTERNS = [
     regex: /\bshadow-2xl\s+rounded-3xl\b/,
     message: "Banned heavy shadow and oversized radius (AGENTS.md 1.1: 严禁臃肿大圆角与厚重阴影).",
   },
+  {
+    regex: /\btext-muted-foreground\/[0-9]+\b/,
+    message: "Banned translucent muted text (below 4.5:1 contrast). Use text-muted-foreground.",
+  },
 ];
 
 function scanFile(filePath: string) {

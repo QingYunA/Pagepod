@@ -8,13 +8,13 @@ export default function RunnerLoading() {
       <header className="h-12 border-b border-border px-3 sm:px-4 flex items-center justify-between gap-2 shrink-0 bg-background/95 backdrop-blur-xs z-10">
         {/* Left: Back & Project Title Skeleton */}
         <div className="flex items-center gap-2 min-w-0">
-          <div className="h-8 w-8 rounded-md flex items-center justify-center text-muted-foreground/40">
+          <div className="h-8 w-8 rounded-md flex items-center justify-center text-muted-foreground">
             <ArrowLeft className="w-4 h-4" />
           </div>
           <div className="min-w-0 flex items-center gap-2">
             <Skeleton className="h-4 w-28 sm:w-40" />
             <Skeleton className="h-4 w-12 hidden sm:inline-block rounded-full" />
-            <div className="h-6 w-6 flex items-center justify-center text-muted-foreground/30">
+            <div className="h-6 w-6 flex items-center justify-center text-muted-foreground">
               <Info className="w-3.5 h-3.5" />
             </div>
           </div>
@@ -26,11 +26,11 @@ export default function RunnerLoading() {
             <Monitor className="w-4 h-4" />
             <Skeleton className="h-3 w-8 hidden md:inline-block" />
           </div>
-          <div className="h-8 px-3 flex items-center gap-1.5 text-xs font-medium text-muted-foreground/50">
+          <div className="h-8 px-3 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <Tablet className="w-4 h-4" />
             <Skeleton className="h-3 w-8 hidden md:inline-block" />
           </div>
-          <div className="h-8 px-3 flex items-center gap-1.5 text-xs font-medium text-muted-foreground/50">
+          <div className="h-8 px-3 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <Smartphone className="w-4 h-4" />
             <Skeleton className="h-3 w-8 hidden md:inline-block" />
           </div>
@@ -38,13 +38,13 @@ export default function RunnerLoading() {
 
         {/* Right Actions Skeleton */}
         <div className="flex items-center gap-1">
-          <div className="h-8 w-8 flex items-center justify-center text-muted-foreground/40">
+          <div className="h-8 w-8 flex items-center justify-center text-muted-foreground">
             <RotateCw className="w-3.5 h-3.5 animate-spin" />
           </div>
-          <div className="h-8 w-8 flex items-center justify-center text-muted-foreground/40">
+          <div className="h-8 w-8 flex items-center justify-center text-muted-foreground">
             <Code2 className="w-3.5 h-3.5" />
           </div>
-          <div className="h-8 w-8 flex items-center justify-center text-muted-foreground/40">
+          <div className="h-8 w-8 flex items-center justify-center text-muted-foreground">
             <Share2 className="w-3.5 h-3.5" />
           </div>
           <Skeleton className="h-8 w-8 rounded-md ml-1" />

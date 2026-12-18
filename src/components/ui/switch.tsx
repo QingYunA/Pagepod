@@ -10,7 +10,7 @@ function Switch({ className, ...props }: SwitchProps) {
   return (
     <SwitchPrimitive
       className={cn(
-        "relative inline-flex h-4 w-7 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-input transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-checked:bg-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "relative inline-flex h-4 w-7 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-input transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-checked:bg-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
       {...props}

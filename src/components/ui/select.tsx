@@ -52,7 +52,7 @@ function Select({
         id={id}
         aria-label={ariaLabel}
         className={cn(
-          "flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-muted/30 px-3 text-left text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-muted/30 px-3 text-left text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
           className
         )}
       >

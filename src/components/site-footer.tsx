@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PageContainer } from "@/components/page-container";
 import { ShieldCheck, Terminal } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
 import { isClientCloudMode } from "@/lib/supabase/client";
@@ -10,21 +11,21 @@ export function SiteFooter() {
   const isCloud = isClientCloudMode();
 
   return (
-    <footer className="border-t border-border/80 py-8 px-4 sm:px-8 text-xs text-muted-foreground bg-muted/10">
-      <div className="max-w-7xl mx-auto flex flex-col gap-6">
+    <footer className="border-t border-border/80 py-8 text-xs text-muted-foreground bg-muted/10">
+      <PageContainer className="flex flex-col gap-6">
         {/* Top Pills */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" /> {t.footer.sandboxGuaranteed}
+              <ShieldCheck className="w-4 h-4" /> {t.footer.sandboxGuaranteed}
             </span>
-            <span className="hidden sm:inline text-border">•</span>
+            <span className="hidden sm:inline" aria-hidden="true">•</span>
             <span className="flex items-center gap-1.5">
-              <Terminal className="w-4 h-4 text-sky-400" /> {t.footer.apiPush}
+              <Terminal className="w-4 h-4" /> {t.footer.apiPush}
             </span>
           </div>
 
-          <div className="text-xs font-mono text-muted-foreground">
+          <div className="text-xs text-muted-foreground">
             {t.footer.copyright}
           </div>
         </div>
@@ -59,15 +60,15 @@ export function SiteFooter() {
               href="https://github.com/QingYunA/html-manager"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors font-mono"
+              className="hover:text-foreground transition-colors"
             >
               GitHub (MIT)
             </a>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <span>© {new Date().getFullYear()} Pagepod</span>
           </div>
         </div>
-      </div>
+      </PageContainer>
     </footer>
   );
 }
