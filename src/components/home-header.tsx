@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import { BrandLogo } from "@/components/brand-logo";
+import { PageContainer } from "@/components/page-container";
 import { useLanguage } from "@/lib/i18n/context";
 import {
   Plus,
@@ -133,8 +134,8 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur-xs px-3 sm:px-6 md:px-8 h-16 flex items-center">
-      <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
+    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur-xs">
+      <PageContainer className="h-16 flex items-center justify-between">
         {/* Brand logo & Desktop Navigation */}
         <div className="flex items-center gap-6 shrink-0">
           <Link
@@ -177,7 +178,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
                   {item.badge && (
                     <Badge
                       variant="outline"
-                      className="px-1.5 py-0 h-4 text-xs font-mono font-medium border-border bg-muted/80 text-foreground"
+                      className="px-1.5 py-0 h-4 text-xs font-medium border-border bg-muted/80 text-foreground"
                     >
                       {item.badge}
                     </Badge>
@@ -193,8 +194,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
           {/* GitHub Repo Link (Desktop / Tablet) */}
           <Button
             variant="ghost"
-            size="sm"
-            className="h-9 text-sm text-muted-foreground hover:text-foreground hidden sm:inline-flex px-3"
+            className="text-muted-foreground hover:text-foreground hidden sm:inline-flex px-3"
             render={
               <a
                 href="https://github.com/QingYunA/html-manager"
@@ -222,8 +222,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
 
           {/* Publish Action Button (Desktop & Tablet) */}
           <Button
-            size="sm"
-            className="h-9 text-sm font-medium hidden sm:inline-flex px-3.5"
+            className="font-medium hidden sm:inline-flex px-3.5"
             render={<Link href="/workspace/upload" prefetch={true} />}
           >
             <Plus className="w-4 h-4 mr-1" />
@@ -240,16 +239,14 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
             <div className="flex items-center gap-1.5">
               <Button
                 variant="ghost"
-                size="sm"
-                className="h-9 text-sm font-medium px-3 sm:px-3.5"
+                className="font-medium px-3 sm:px-3.5"
                 render={<Link href="/login" prefetch={true} />}
               >
                 {t.nav.login}
               </Button>
               <Button
                 variant="outline"
-                size="sm"
-                className="h-9 text-sm font-medium hidden sm:inline-flex px-3.5"
+                className="font-medium hidden sm:inline-flex px-3.5"
                 render={<Link href="/login?tab=signup" prefetch={true} />}
               >
                 {t.nav.signup}
@@ -265,7 +262,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-9 w-9 text-muted-foreground hover:text-foreground"
+                    className="text-muted-foreground hover:text-foreground"
                     aria-label={locale === "zh" ? "打开导航菜单" : "Open navigation menu"}
                   />
                 }
@@ -307,7 +304,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
                         {item.badge && (
                           <Badge
                             variant="outline"
-                            className="px-1.5 py-0 h-4 text-xs font-mono font-medium border-border bg-muted/80 text-foreground"
+                            className="px-1.5 py-0 h-4 text-xs font-medium border-border bg-muted/80 text-foreground"
                           >
                             {item.badge}
                           </Badge>
@@ -390,7 +387,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
             </DropdownMenu>
           </div>
         </div>
-      </div>
+      </PageContainer>
     </header>
   );
 }

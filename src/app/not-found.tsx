@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { NotFoundContent } from "@/components/not-found-content";
+import { SiteShell } from "@/components/site-shell";
 
 // Override the root layout's `index, follow`, which would otherwise contradict the `noindex` Next.js injects for 404s.
 export const metadata: Metadata = {
@@ -11,5 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
-  return <NotFoundContent />;
+  return (
+    <SiteShell>
+      <NotFoundContent />
+    </SiteShell>
+  );
 }
