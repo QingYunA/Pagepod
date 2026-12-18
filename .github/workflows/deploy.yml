@@ -92,11 +92,14 @@ jobs:
             "ghcr.io/qingyuna/pagepod:sha-${GITHUB_SHA}"
 
       - name: Purge Cloudflare cache (optional)
-        if: ${{ secrets.CF_API_TOKEN != '' && vars.CF_ZONE_ID != '' }}
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ZONE_ID: ${{ vars.CF_ZONE_ID }}
         run: |
+          if [ -z "$CF_API_TOKEN" ] || [ -z "$CF_ZONE_ID" ]; then
+            echo "CF_API_TOKEN or CF_ZONE_ID not set; skipping cache purge."
+            exit 0
+          fi
           curl -fsS -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
             -H "Authorization: Bearer ${CF_API_TOKEN}" \
             -H "Content-Type: application/json" \
