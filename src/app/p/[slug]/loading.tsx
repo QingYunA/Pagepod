@@ -1,11 +1,11 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, Monitor, Tablet, Smartphone, RotateCw, Code2, Share2, Info, Loader2 } from "lucide-react";
+import { ArrowLeft, Monitor, Tablet, Smartphone, RotateCw, FileCode, Share2, Info, Loader2 } from "lucide-react";
 
 export default function RunnerLoading() {
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-background text-foreground select-none">
       {/* Top Header Controls Bar Skeleton */}
-      <header className="h-12 border-b border-border px-3 sm:px-4 flex items-center justify-between gap-2 shrink-0 bg-background/95 backdrop-blur-xs z-10">
+      <header className="h-12 border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 shrink-0 bg-background/95 backdrop-blur-xs z-10">
         {/* Left: Back & Project Title Skeleton */}
         <div className="flex items-center gap-2 min-w-0">
           <div className="h-8 w-8 rounded-md flex items-center justify-center text-muted-foreground">
@@ -42,7 +42,7 @@ export default function RunnerLoading() {
             <RotateCw className="w-3.5 h-3.5 animate-spin" />
           </div>
           <div className="h-8 w-8 flex items-center justify-center text-muted-foreground">
-            <Code2 className="w-3.5 h-3.5" />
+            <FileCode className="w-3.5 h-3.5" />
           </div>
           <div className="h-8 w-8 flex items-center justify-center text-muted-foreground">
             <Share2 className="w-3.5 h-3.5" />
