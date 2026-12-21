@@ -194,7 +194,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
           {/* GitHub Repo Link (Desktop / Tablet) */}
           <Button
             variant="ghost"
-            className="text-muted-foreground hover:text-foreground hidden min-[1400px]:inline-flex px-3"
+            className="text-muted-foreground hover:text-foreground hidden xl:inline-flex px-3"
             render={
               <a
                 href="https://github.com/QingYunA/html-manager"
