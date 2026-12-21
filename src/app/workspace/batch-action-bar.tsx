@@ -31,7 +31,7 @@ export default function BatchActionBar({
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1rem)] animate-in fade-in slide-in-from-bottom-5 duration-200">
       <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-neutral-950/90 text-neutral-100 border border-neutral-800 shadow-2xl backdrop-blur-md text-xs">
         {/* Selected count pill */}
-        <span className="font-medium px-2.5 py-0.5 rounded-md bg-neutral-800 text-neutral-300 font-mono text-xs select-none">
+        <span className="font-medium px-2.5 py-0.5 rounded-md bg-neutral-800 text-neutral-300 text-xs select-none whitespace-nowrap shrink-0">
           {countText}
         </span>
 

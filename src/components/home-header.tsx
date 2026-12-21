@@ -34,10 +34,9 @@ import {
 
 interface HomeHeaderProps {
   currentUser?: CurrentUser | null;
-  extraActions?: React.ReactNode;
 }
 
-export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
+export function HomeHeader({ currentUser }: HomeHeaderProps) {
   const { t, locale } = useLanguage();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
@@ -218,7 +217,6 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
           <ThemeToggle />
 
           {/* Extra action controls */}
-          {extraActions}
 
           {/* Publish Action Button (Desktop & Tablet) */}
           <Button
