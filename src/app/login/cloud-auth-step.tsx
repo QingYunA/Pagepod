@@ -153,6 +153,7 @@ export function CloudAuthStep({
         </div>
 
         <div
+          inert={!isSignup}
           className={cn(
             "grid transition-all duration-300 ease-in-out",
             isSignup
