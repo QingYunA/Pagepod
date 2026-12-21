@@ -1,6 +1,6 @@
 "use client";
 
-import CodeMirror from "@uiw/react-codemirror";
+import CodeMirror, { EditorView, Prec } from "@uiw/react-codemirror";
 import { html } from "@codemirror/lang-html";
 
 interface CodeEditorProps {
@@ -10,6 +10,19 @@ interface CodeEditorProps {
   onChange: (value: string) => void;
   className?: string;
 }
+
+// The stock dark theme's gutter text is about 3.6:1 against its background.
+const gutterContrast = Prec.highest(
+  EditorView.theme(
+    {
+      ".cm-gutters": { color: "#a6aebd" },
+      ".cm-activeLineGutter": { color: "#e2e5ea" },
+    },
+    { dark: true }
+  )
+);
+
+const extensions = [html(), gutterContrast];
 
 /**
  * Thin CodeMirror wrapper. Imported via next/dynamic from editor-client so the
@@ -27,7 +40,7 @@ export default function CodeEditor({
       value={value}
       height={height}
       theme={theme}
-      extensions={[html()]}
+      extensions={extensions}
       onChange={onChange}
       className={className}
     />
