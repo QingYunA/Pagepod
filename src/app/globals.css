@@ -41,6 +41,9 @@
     --input: #8e8e98;
     --ring: #18181b;
     --radius: 0.5rem;
+    --spotlight-color: rgba(24, 24, 27, 0.045);
+    --border-trail-color: rgba(24, 24, 27, 0.85);
+    --dot-color: rgba(24, 24, 27, 0.11);
   }
 
   .dark {
@@ -63,6 +66,9 @@
     --border: #27272a;
     --input: #63636c;
     --ring: #d4d4d8;
+    --spotlight-color: rgba(250, 250, 250, 0.065);
+    --border-trail-color: rgba(250, 250, 250, 0.9);
+    --dot-color: rgba(250, 250, 250, 0.11);
   }
 }
 
@@ -143,6 +149,29 @@ body {
 
 .animate-shake {
   animation: shake 280ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Architectural monochrome dot texture for Hero backdrop (subtle, radially masked) */
+.hero-dot-surface {
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 32%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 32%, #000 35%, transparent 100%);
+}
+
+/* Layered Vercel-style elevation for the primary Upload Stage */
+.upload-stage-shadow {
+  box-shadow:
+    0 1px 2px rgba(9, 9, 11, 0.05),
+    0 8px 24px -8px rgba(9, 9, 11, 0.08),
+    0 20px 44px -20px rgba(9, 9, 11, 0.08);
+}
+
+.dark .upload-stage-shadow {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 10px 30px -10px rgba(0, 0, 0, 0.55),
+    0 24px 56px -24px rgba(0, 0, 0, 0.65);
 }
 
 /* Accessibility: Reduced motion support (WCAG 2.1) */

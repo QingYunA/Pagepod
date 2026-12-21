@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { motion, MotionConfig } from "motion/react";
 import {
   Search,
   LayoutGrid,
@@ -170,9 +171,10 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <section id="gallery" className="scroll-mt-20 space-y-6">
-      {/* Section Header: 公开作品 (自然中文、事实先行、无 AI 味) */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2 pb-1 border-b border-border/60">
+      {/* Section Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2 pb-4 border-b border-border/70">
         <div className="space-y-1">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             {t.gallery.sectionTitle || (activeLocale === "zh" ? "公开作品" : "Public Showcase")}
@@ -184,32 +186,40 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                 : "Curated utilities, web games, and interactive experiments. Fully open-source and sandboxed.")}
           </p>
         </div>
-        <div className="text-xs text-muted-foreground shrink-0 pb-0.5">
+        <div className="inline-flex items-center px-2.5 py-1 rounded-full border border-border bg-muted/40 font-mono text-xs text-muted-foreground shrink-0 self-start sm:self-end">
           {activeLocale === "zh" ? `${filteredProjects.length} 个作品` : `${filteredProjects.length} items`}
         </div>
       </div>
 
-      {/* Category Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none w-full min-w-0 max-w-full border-b border-border">
+      {/* Category Tabs with Spring Indicator */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-2.5 scrollbar-none w-full min-w-0 max-w-full border-b border-border/80">
         {categories.map((cat) => {
           const Icon = cat.icon;
           const isSelected = selectedCategory === cat.id;
           return (
             <button
               key={cat.id}
+              type="button"
               onClick={() => {
                 setSelectedCategory(cat.id);
                 setSelectedTag(null);
                 setVisibleCount(PAGE_SIZE);
               }}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 isSelected
-                  ? "bg-foreground text-background font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                  ? "text-background font-semibold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               }`}
             >
-              <Icon className="w-4 h-4" />
-              <span>{cat.label}</span>
+              {isSelected && (
+                <motion.span
+                  layoutId="showcase-category-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.7 }}
+                  className="absolute inset-0 rounded-lg bg-foreground shadow-xs"
+                />
+              )}
+              <Icon className="relative z-10 w-4 h-4" />
+              <span className="relative z-10">{cat.label}</span>
             </button>
           );
         })}
@@ -234,6 +244,7 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
             />
             {search && (
               <button
+                type="button"
                 onClick={() => {
                   setSearch("");
                   setVisibleCount(PAGE_SIZE);
@@ -246,60 +257,40 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
             )}
           </div>
 
-          {/* Language Toggle */}
-          <div className="inline-flex items-stretch h-9 rounded-md border border-border bg-muted/30 p-0.5 text-xs self-start sm:self-auto">
-            <button
-              onClick={() => {
-                setUserSelectedLanguage("all");
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className={`px-3 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
-                selectedLanguage === "all"
-                  ? "bg-background text-foreground shadow-xs font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {t.gallery.languageAll}
-            </button>
-            <button
-              onClick={() => {
-                setUserSelectedLanguage("zh");
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className={`px-3 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
-                selectedLanguage === "zh"
-                  ? "bg-background text-foreground shadow-xs font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {t.gallery.languageZh}
-            </button>
-            <button
-              onClick={() => {
-                setUserSelectedLanguage("en");
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className={`px-3 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
-                selectedLanguage === "en"
-                  ? "bg-background text-foreground shadow-xs font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {t.gallery.languageEn}
-            </button>
-            <button
-              onClick={() => {
-                setUserSelectedLanguage("other");
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className={`px-3 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
-                selectedLanguage === "other"
-                  ? "bg-background text-foreground shadow-xs font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {t.gallery.languageOther}
-            </button>
+          {/* Language Toggle with Spring Indicator */}
+          <div className="inline-flex items-stretch h-9 rounded-lg border border-border bg-muted/35 p-0.5 text-xs self-start sm:self-auto">
+            {(
+              [
+                { id: "all" as const, label: t.gallery.languageAll },
+                { id: "zh" as const, label: t.gallery.languageZh },
+                { id: "en" as const, label: t.gallery.languageEn },
+                { id: "other" as const, label: t.gallery.languageOther },
+              ] as const
+            ).map((langOpt) => {
+              const active = selectedLanguage === langOpt.id;
+              return (
+                <button
+                  key={langOpt.id}
+                  type="button"
+                  onClick={() => {
+                    setUserSelectedLanguage(langOpt.id);
+                    setVisibleCount(PAGE_SIZE);
+                  }}
+                  className={`relative px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                    active ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="showcase-lang-pill"
+                      transition={{ type: "spring", stiffness: 440, damping: 34, mass: 0.7 }}
+                      className="absolute inset-0 rounded-md bg-background shadow-xs border border-border/60"
+                    />
+                  )}
+                  <span className="relative z-10">{langOpt.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -416,7 +407,7 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
             return (
               <Card
                 key={p.id}
-                className="group relative flex flex-col overflow-hidden border-border bg-card/80 hover:border-neutral-400 dark:hover:border-neutral-600 transition-[border-color,box-shadow,transform] duration-200 ease-out"
+                className="group relative flex flex-col overflow-hidden border-border bg-card hover:border-foreground/35 hover:-translate-y-0.5 hover:shadow-sm transition-[border-color,box-shadow,transform] duration-200 ease-out"
               >
                 {/* Miniature Thumbnail Viewport with Hover-Activated Sandbox */}
                 <div className="relative aspect-video w-full bg-neutral-950 border-b border-border/60 overflow-hidden">
@@ -614,5 +605,6 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
         </div>
       )}
     </section>
+    </MotionConfig>
   );
 }
