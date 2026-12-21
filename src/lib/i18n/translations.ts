@@ -505,6 +505,9 @@ export const translations = {
       actionSignInNow: "切换到登录",
       actionSetPassword: "找回/设置密码",
       creatingAccount: "正在创建账号...",
+      oauthNotConfigured: "未检测到 Supabase 环境变量",
+      oauthFailed: "第三方登录启动失败",
+      resendFailed: "验证码发送失败",
     },
     pricing: {
       badge: "终身买断 · 透明方案",
@@ -1429,6 +1432,9 @@ export const translations = {
       actionSignInNow: "Switch to Sign In",
       actionSetPassword: "Forgot / Set Password",
       creatingAccount: "Creating account...",
+      oauthNotConfigured: "Supabase environment variables not detected",
+      oauthFailed: "OAuth initiation failed",
+      resendFailed: "Failed to resend",
     },
     pricing: {
       badge: "Lifetime Deals · Transparent",
