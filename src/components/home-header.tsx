@@ -151,7 +151,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
           </Link>
 
           {/* Desktop Primary Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-1">
             {navItems.map((item) => {
               const isActive = isItemActive(item);
               const Icon = item.icon;
@@ -194,7 +194,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
           {/* GitHub Repo Link (Desktop / Tablet) */}
           <Button
             variant="ghost"
-            className="text-muted-foreground hover:text-foreground hidden sm:inline-flex px-3"
+            className="text-muted-foreground hover:text-foreground hidden min-[1400px]:inline-flex px-3"
             render={
               <a
                 href="https://github.com/QingYunA/html-manager"
@@ -210,7 +210,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
                 d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
               />
             </svg>
-            <span className="hidden lg:inline">GitHub</span>
+            <span>GitHub</span>
           </Button>
 
           {/* Language & Theme switchers */}
@@ -222,7 +222,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
 
           {/* Publish Action Button (Desktop & Tablet) */}
           <Button
-            className="font-medium hidden sm:inline-flex px-3.5"
+            className="font-medium hidden xl:inline-flex px-3.5"
             render={<Link href="/workspace/upload" prefetch={true} />}
           >
             <Plus className="w-4 h-4 mr-1" />
@@ -246,7 +246,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
               </Button>
               <Button
                 variant="outline"
-                className="font-medium hidden sm:inline-flex px-3.5"
+                className="font-medium hidden xl:inline-flex px-3.5"
                 render={<Link href="/login?tab=signup" prefetch={true} />}
               >
                 {t.nav.signup}
@@ -254,8 +254,8 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
             </div>
           )}
 
-          {/* Mobile Navigation Dropdown Menu (Screen < 768px) */}
-          <div className="md:hidden">
+          {/* Collapsed navigation menu (screen < 1280px) */}
+          <div className="xl:hidden">
             <DropdownMenu open={mobileMenuOpen} onOpenChange={setMobileMenuOpen} modal={false}>
               <DropdownMenuTrigger
                 render={

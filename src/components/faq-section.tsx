@@ -2,7 +2,8 @@
 
 import React from "react";
 import { useLanguage } from "@/lib/i18n/context";
-import { Zap, Globe, ShieldCheck, Lock, HelpCircle } from "lucide-react";
+import { PageContainer } from "@/components/page-container";
+import { Zap, Globe, ShieldCheck, Lock } from "lucide-react";
 
 export function FaqSection() {
   const { t } = useLanguage();
@@ -31,14 +32,10 @@ export function FaqSection() {
   ];
 
   return (
-    <section className="border-t border-border/80 py-12 sm:py-16 px-4 sm:px-8 bg-card/10">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <section className="border-t border-border/80 py-12 sm:py-16 bg-card/10">
+      <PageContainer className="space-y-8">
         {/* Section Header */}
         <div className="space-y-2.5 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border/80 bg-muted/40 text-xs font-medium text-muted-foreground">
-            <HelpCircle className="w-3.5 h-3.5 text-foreground" />
-            <span>{t.faq.badge}</span>
-          </div>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
             {t.faq.title}
           </h2>
@@ -71,7 +68,7 @@ export function FaqSection() {
             );
           })}
         </div>
-      </div>
+      </PageContainer>
     </section>
   );
 }

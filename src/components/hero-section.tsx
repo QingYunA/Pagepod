@@ -5,8 +5,7 @@ import { useLanguage } from "@/lib/i18n/context";
 import { translations, type Locale } from "@/lib/i18n/translations";
 import { isClientCloudMode } from "@/lib/supabase/client";
 import { InstantUploadCard } from "@/components/instant-upload-card";
-import { badgeVariants } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { PageContainer } from "@/components/page-container";
 import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowDown } from "lucide-react";
 
@@ -29,13 +28,6 @@ export function HeroSection({ initialLocale }: { initialLocale?: Locale }) {
       ? t.hero.selfhostDesc
       : t.hero.desc;
 
-  const quickCategories = [
-    { id: "tools", label: t.categories.tools },
-    { id: "games", label: t.categories.games },
-    { id: "visualization", label: t.categories.visualization },
-    { id: "ai", label: t.categories.ai },
-  ];
-
   const handleBrowseShowcase = () => {
     const el = document.getElementById("gallery");
     if (el) {
@@ -45,8 +37,8 @@ export function HeroSection({ initialLocale }: { initialLocale?: Locale }) {
   };
 
   return (
-    <section className="border-b border-border/60 py-12 sm:py-16 px-4 sm:px-8 bg-card/20">
-      <div className="max-w-4xl mx-auto flex flex-col items-center text-center space-y-8 sm:space-y-10">
+    <section className="border-b border-border/60 py-10 sm:py-14 bg-card/20">
+      <PageContainer className="flex flex-col items-center text-center space-y-8 sm:space-y-10">
         {/* Top Editorial & Value Prop */}
         <div className="space-y-3 sm:space-y-4 flex flex-col items-center max-w-3xl">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.12]">
@@ -64,45 +56,27 @@ export function HeroSection({ initialLocale }: { initialLocale?: Locale }) {
         </div>
 
         {/* Showcase Discovery Teaser Banner (自然中文、事实先行、无 AI 味) */}
-        <div className="w-full max-w-3xl flex flex-col sm:flex-row items-center justify-between gap-4 p-3.5 sm:p-4 rounded-xl border border-border/80 bg-card/40 backdrop-blur-xs text-left">
+        <div className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl border border-border/80 bg-card/40 text-left">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg border border-border/70 bg-muted/50 flex items-center justify-center text-foreground shrink-0">
               <Sparkles className="w-4 h-4 text-foreground/80" />
             </div>
-            <div className="space-y-0.5">
-              <p className="text-sm font-medium text-foreground">
-                {t.hero.showcaseTeaser}
-              </p>
-              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                {quickCategories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={handleBrowseShowcase}
-                    className={cn(
-                      badgeVariants({ variant: "outline" }),
-                      "font-normal text-muted-foreground hover:text-foreground hover:bg-muted/80 cursor-pointer border-border/60 py-0.5 px-2"
-                    )}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <p className="text-sm font-medium text-foreground">
+              {t.hero.showcaseTeaser}
+            </p>
           </div>
 
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={handleBrowseShowcase}
-            className="h-9 px-4 text-xs sm:text-sm font-medium shrink-0 cursor-pointer w-full sm:w-auto"
+            className="font-medium shrink-0 w-full sm:w-auto"
           >
             <span>{t.hero.browseShowcase}</span>
             <ArrowDown className="w-3.5 h-3.5 ml-1.5 opacity-70" />
           </Button>
         </div>
-      </div>
+      </PageContainer>
     </section>
   );
 }
