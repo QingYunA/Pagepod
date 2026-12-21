@@ -1,15 +1,21 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { motion, MotionConfig } from "motion/react";
 import { useLanguage } from "@/lib/i18n/context";
 import { translations, type Locale } from "@/lib/i18n/translations";
 import { isClientCloudMode } from "@/lib/supabase/client";
 import { InstantUploadCard } from "@/components/instant-upload-card";
 import { PageContainer } from "@/components/page-container";
 import { Button } from "@/components/ui/button";
-import { Sparkles, ArrowDown } from "lucide-react";
+import { ArrowDown, Layers } from "lucide-react";
 
-export function HeroSection({ initialLocale }: { initialLocale?: Locale }) {
+interface HeroSectionProps {
+  initialLocale?: Locale;
+  projectCount?: number;
+}
+
+export function HeroSection({ initialLocale, projectCount }: HeroSectionProps) {
   const { t: clientT, locale: clientLocale } = useLanguage();
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -37,46 +43,71 @@ export function HeroSection({ initialLocale }: { initialLocale?: Locale }) {
   };
 
   return (
-    <section className="border-b border-border/60 py-10 sm:py-14 bg-card/20">
-      <PageContainer className="flex flex-col items-center text-center space-y-8 sm:space-y-10">
-        {/* Top Editorial & Value Prop */}
-        <div className="space-y-3 sm:space-y-4 flex flex-col items-center max-w-3xl">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.12]">
-            {title}
-          </h1>
+    <MotionConfig reducedMotion="user">
+      <section className="relative overflow-hidden border-b border-border/80 bg-background">
+        {/* Subtle monochrome dot texture surface */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hero-dot-surface"
+        />
 
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
-            {desc}
-          </p>
-        </div>
-
-        {/* Bottom Prominent Drag-and-Drop Ingestion Card */}
-        <div className="w-full">
-          <InstantUploadCard initialLocale={initialLocale} />
-        </div>
-
-        {/* Showcase Discovery Teaser Banner (自然中文、事实先行、无 AI 味) */}
-        <div className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl border border-border/80 bg-card/40 text-left">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg border border-border/70 bg-muted/50 flex items-center justify-center text-foreground shrink-0">
-              <Sparkles className="w-4 h-4 text-foreground/80" />
-            </div>
-            <p className="text-sm font-medium text-foreground">
-              {t.hero.showcaseTeaser}
-            </p>
-          </div>
-
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleBrowseShowcase}
-            className="font-medium shrink-0 w-full sm:w-auto"
+        <PageContainer className="relative z-10 flex flex-col items-center text-center pt-12 pb-10 sm:pt-16 sm:pb-12">
+          {/* Editorial Headline & Value Proposition */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: [0.23, 1, 0.32, 1] }}
+            className="space-y-4 flex flex-col items-center max-w-3xl"
           >
-            <span>{t.hero.browseShowcase}</span>
-            <ArrowDown className="w-3.5 h-3.5 ml-1.5 opacity-70" />
-          </Button>
-        </div>
-      </PageContainer>
-    </section>
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] text-foreground leading-[1.08] text-balance">
+              {title}
+            </h1>
+
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl text-pretty">
+              {desc}
+            </p>
+          </motion.div>
+
+          {/* Focal Hero Upload Stage */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.38, delay: 0.06, ease: [0.23, 1, 0.32, 1] }}
+            className="w-full mt-8 sm:mt-10"
+          >
+            <InstantUploadCard initialLocale={initialLocale} />
+          </motion.div>
+
+          {/* Lightweight Showcase Bridge (replaces the competing full-width banner) */}
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.14, ease: [0.23, 1, 0.32, 1] }}
+            className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-sm text-muted-foreground"
+          >
+            <div className="inline-flex items-center gap-2 text-xs sm:text-sm">
+              <Layers className="w-4 h-4 text-foreground shrink-0" />
+              <span>{t.hero.showcaseTeaser}</span>
+              {typeof projectCount === "number" && projectCount > 0 && (
+                <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full border border-border bg-muted/60 font-mono text-xs text-foreground">
+                  {projectCount}
+                </span>
+              )}
+            </div>
+
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={handleBrowseShowcase}
+              className="group/scroll h-8 px-3 text-xs sm:text-sm font-medium text-foreground hover:bg-muted cursor-pointer shrink-0"
+            >
+              <span>{t.hero.browseShowcase}</span>
+              <ArrowDown className="w-3.5 h-3.5 ml-1 transition-transform duration-200 group-hover/scroll:translate-y-0.5" />
+            </Button>
+          </motion.div>
+        </PageContainer>
+      </section>
+    </MotionConfig>
   );
 }

@@ -80,7 +80,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       {/* Hero Header with multi-language text */}
-      <HeroSection />
+      <HeroSection projectCount={projects.length} />
 
       {/* Main Showcase Gallery */}
       <PageContainer as="main" className="flex-1 py-8 sm:py-10">
