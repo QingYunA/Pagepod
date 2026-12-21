@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/brand-logo";
+import { PageContainer } from "@/components/page-container";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ShieldAlert } from "lucide-react";
@@ -7,8 +8,8 @@ export default function AdminLoading() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col antialiased">
       {/* Top Navbar Skeleton */}
-      <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur-xs px-3 sm:px-6 md:px-8 h-12 flex items-center">
-        <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
+      <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur-xs">
+        <PageContainer className="h-16 flex items-center justify-between">
           <div className="flex items-center gap-6 shrink-0">
             <div className="flex items-center gap-2 font-semibold tracking-tight text-sm text-foreground shrink-0">
               <BrandLogo size={24} className="w-6 h-6 shrink-0" decorative />
@@ -32,11 +33,17 @@ export default function AdminLoading() {
             <Skeleton className="h-8 w-24 hidden sm:inline-block rounded-md" />
             <Skeleton className="h-8 w-8 rounded-full" />
           </div>
-        </div>
+        </PageContainer>
       </header>
 
       {/* Main Content Skeleton */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8 space-y-6">
+      <PageContainer as="main" className="flex-1 py-6 sm:py-8 space-y-6">
+        {/* Page Title Skeleton */}
+        <div className="flex items-center justify-between gap-4">
+          <Skeleton className="h-8 w-32" />
+          <Skeleton className="h-9 w-32 rounded-md" />
+        </div>
+
         {/* Metric Cards Skeleton */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[...Array(3)].map((_, i) => (
@@ -93,7 +100,7 @@ export default function AdminLoading() {
             ))}
           </div>
         </div>
-      </main>
+      </PageContainer>
     </div>
   );
 }

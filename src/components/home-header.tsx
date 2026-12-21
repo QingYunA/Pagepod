@@ -117,7 +117,7 @@ export function HomeHeader({ currentUser, extraActions }: HomeHeaderProps) {
       : []),
     {
       href: "/workspace",
-      label: user?.role === "admin" ? t.nav.console : t.nav.workspace,
+      label: t.nav.workspace,
       icon: LayoutDashboard,
       exact: false,
     },

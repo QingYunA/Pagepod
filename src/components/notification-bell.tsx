@@ -87,6 +87,7 @@ export function NotificationBell() {
             size="icon"
             className="relative h-9 w-9 rounded-md text-muted-foreground hover:text-foreground border border-border/50"
             title={t.notifications?.title || "Notifications"}
+            aria-label={t.notifications?.title || "Notifications"}
           />
         }
       >

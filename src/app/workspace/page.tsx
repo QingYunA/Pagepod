@@ -3,9 +3,8 @@ import type { Project, Folder } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import AdminTable from "./admin-table";
 import { HomeHeader } from "@/components/home-header";
-import WorkspaceDashboardHeader, {
-  WorkspaceApiTokenHeaderButton,
-} from "./workspace-dashboard-header";
+import { PageContainer } from "@/components/page-container";
+import WorkspaceDashboardHeader from "./workspace-dashboard-header";
 
 export const dynamic = "force-dynamic";
 
@@ -63,13 +62,10 @@ export default async function WorkspacePage() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col antialiased">
       {/* Universal Top Header */}
-      <HomeHeader
-        currentUser={currentUser}
-        extraActions={<WorkspaceApiTokenHeaderButton />}
-      />
+      <HomeHeader currentUser={currentUser} />
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8 space-y-6">
+      <PageContainer as="main" className="flex-1 py-6 sm:py-8 space-y-6">
         <WorkspaceDashboardHeader
           currentUser={currentUser}
           projectCount={projects.length}
@@ -84,7 +80,7 @@ export default async function WorkspacePage() {
           isAdmin={currentUser?.role === "admin" || currentUser?.id === "selfhost-admin"}
           currentUserId={currentUser?.id}
         />
-      </main>
+      </PageContainer>
     </div>
   );
 }

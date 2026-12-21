@@ -25,13 +25,10 @@ export default function BatchActionBar({
 
   if (selectedCount === 0) return null;
 
-  const countText = (t.workspace?.batchBarSelected || "已选中 {count} 项").replace(
-    "{count}",
-    String(selectedCount)
-  );
+  const countText = t.workspace.batchBarSelected.replace("{count}", String(selectedCount));
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-in fade-in slide-in-from-bottom-5 duration-200">
+    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1rem)] animate-in fade-in slide-in-from-bottom-5 duration-200">
       <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-neutral-950/90 text-neutral-100 border border-neutral-800 shadow-2xl backdrop-blur-md text-xs">
         {/* Selected count pill */}
         <span className="font-medium px-2.5 py-0.5 rounded-md bg-neutral-800 text-neutral-300 font-mono text-xs select-none">
@@ -48,10 +45,11 @@ export default function BatchActionBar({
           onClick={onMoveClick}
           disabled={isPending}
           className="h-8 px-3 text-xs text-neutral-300 hover:text-white hover:bg-neutral-800 cursor-pointer"
-          title={t.workspace?.moveToFolder || "移动至文件夹"}
+          title={t.workspace.moveToFolder}
+          aria-label={t.workspace.moveToFolder}
         >
-          <Folder className="w-3.5 h-3.5 mr-1 text-neutral-400" />
-          <span>{t.workspace?.batchMove || "移动"}</span>
+          <Folder className="w-3.5 h-3.5 sm:mr-1 text-neutral-400" />
+          <span className="hidden sm:inline">{t.workspace.batchMove}</span>
         </Button>
 
         {/* Make Public */}
@@ -62,10 +60,11 @@ export default function BatchActionBar({
           onClick={() => onVisibilityChange("public")}
           disabled={isPending}
           className="h-8 px-3 text-xs text-neutral-300 hover:text-white hover:bg-neutral-800 cursor-pointer"
-          title={t.workspace?.batchMakePublic || "批量设为公开"}
+          title={t.workspace.batchMakePublic}
+          aria-label={t.workspace.batchMakePublic}
         >
-          <Globe className="w-3.5 h-3.5 mr-1 text-neutral-400" />
-          <span>{t.workspace?.batchMakePublic || "设为公开"}</span>
+          <Globe className="w-3.5 h-3.5 sm:mr-1 text-neutral-400" />
+          <span className="hidden sm:inline">{t.workspace.batchMakePublic}</span>
         </Button>
 
         {/* Make Private */}
@@ -76,10 +75,11 @@ export default function BatchActionBar({
           onClick={() => onVisibilityChange("private")}
           disabled={isPending}
           className="h-8 px-3 text-xs text-neutral-300 hover:text-white hover:bg-neutral-800 cursor-pointer"
-          title={t.workspace?.batchMakePrivate || "批量设为私有"}
+          title={t.workspace.batchMakePrivate}
+          aria-label={t.workspace.batchMakePrivate}
         >
-          <Lock className="w-3.5 h-3.5 mr-1 text-neutral-400" />
-          <span>{t.workspace?.batchMakePrivate || "设为私有"}</span>
+          <Lock className="w-3.5 h-3.5 sm:mr-1 text-neutral-400" />
+          <span className="hidden sm:inline">{t.workspace.batchMakePrivate}</span>
         </Button>
 
         {/* Batch Delete */}
@@ -90,10 +90,11 @@ export default function BatchActionBar({
           onClick={onDeleteClick}
           disabled={isPending}
           className="h-8 px-3 text-xs text-red-400 hover:text-red-300 hover:bg-red-950/40 cursor-pointer"
-          title={t.workspace?.batchDelete || "批量删除"}
+          title={t.workspace.batchDelete}
+          aria-label={t.workspace.batchDelete}
         >
-          <Trash2 className="w-3.5 h-3.5 mr-1 text-red-400" />
-          <span>{t.workspace?.batchDelete || "删除"}</span>
+          <Trash2 className="w-3.5 h-3.5 sm:mr-1 text-red-400" />
+          <span className="hidden sm:inline">{t.workspace.batchDelete}</span>
         </Button>
 
         <div className="h-4 w-px bg-neutral-800 mx-0.5" />
@@ -102,11 +103,12 @@ export default function BatchActionBar({
         <Button
           type="button"
           variant="ghost"
-          size="icon"
+          size="icon-sm"
           onClick={onClearSelection}
           disabled={isPending}
-          className="h-8 w-8 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800"
-          title={t.workspace?.deselectAll || "取消全选"}
+          className="rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800"
+          title={t.workspace.deselectAll}
+          aria-label={t.workspace.deselectAll}
         >
           {isPending ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin text-neutral-300" />
