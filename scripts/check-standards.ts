@@ -156,9 +156,7 @@ function scanFile(filePath: string) {
         relPath.includes("src/app/workspace/upload/") ||
         relPath.includes("src/app/workspace/projects/") ||
         relPath.includes("src/app/workspace/settings/") ||
-        relPath.includes("src/app/workspace/admin-table.tsx") ||
-        relPath.includes("src/app/workspace/move-folder-dialog.tsx") ||
-        relPath.includes("src/app/workspace/workspace-folder-tree.tsx");
+        relPath.includes("src/app/workspace/");
 
       if (isCoreUiFile && /[\u4e00-\u9fa5]/.test(lineText)) {
         const cleanLine = lineText.replace(/\/\/.*$/, "").replace(/\/\*.*?\*\//g, "").trim();
