@@ -1,6 +1,8 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
+import { PageContainer } from "@/components/page-container";
+import { PageHeader } from "@/components/page-header";
 import { useLanguage } from "@/lib/i18n/context";
 
 export default function PrivacyClient() {
@@ -8,20 +10,19 @@ export default function PrivacyClient() {
   const page = t.privacyPage;
 
   return (
-    <main className="flex-1 max-w-3xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
-      <div className="space-y-3 mb-10">
-        <Badge variant="outline" className="px-3 py-0.5 text-xs font-mono">
-          {page.badge}
-        </Badge>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-          {page.title}
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-          {page.subtitle}
-        </p>
-      </div>
+    <PageContainer as="main" size="narrow" className="flex-1 py-10 sm:py-12">
+      <PageHeader
+        className="pb-8"
+        breadcrumb={
+          <Badge variant="outline" className="px-3 py-0.5 text-xs">
+            {page.badge}
+          </Badge>
+        }
+        title={page.title}
+        description={page.subtitle}
+      />
 
-      <div className="space-y-8 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+      <div className="space-y-8 text-sm text-muted-foreground leading-relaxed">
         {page.sections.map((sec, idx) => (
           <section key={idx} className="space-y-2">
             <h2 className="text-base font-semibold text-foreground">{sec.title}</h2>
@@ -29,6 +30,6 @@ export default function PrivacyClient() {
           </section>
         ))}
       </div>
-    </main>
+    </PageContainer>
   );
 }
