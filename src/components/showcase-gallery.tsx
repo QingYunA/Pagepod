@@ -8,7 +8,6 @@ import {
   List,
   Pin,
   Eye,
-  ExternalLink,
   Share2,
   Check,
   FileCode2,
@@ -185,8 +184,8 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                 : "Curated utilities, web games, and interactive experiments. Fully open-source and sandboxed.")}
           </p>
         </div>
-        <div className="text-xs font-mono text-muted-foreground shrink-0 pb-0.5">
-          {filteredProjects.length} {activeLocale === "zh" ? "个作品" : "items"}
+        <div className="text-xs text-muted-foreground shrink-0 pb-0.5">
+          {activeLocale === "zh" ? `${filteredProjects.length} 个作品` : `${filteredProjects.length} items`}
         </div>
       </div>
 
@@ -248,13 +247,13 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
           </div>
 
           {/* Language Toggle */}
-          <div className="inline-flex items-center rounded-md border border-border bg-muted/30 p-0.5 text-xs self-start sm:self-auto">
+          <div className="inline-flex items-stretch h-9 rounded-md border border-border bg-muted/30 p-0.5 text-xs self-start sm:self-auto">
             <button
               onClick={() => {
                 setUserSelectedLanguage("all");
                 setVisibleCount(PAGE_SIZE);
               }}
-              className={`px-3 py-1.5 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
                 selectedLanguage === "all"
                   ? "bg-background text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
@@ -267,7 +266,7 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                 setUserSelectedLanguage("zh");
                 setVisibleCount(PAGE_SIZE);
               }}
-              className={`px-3 py-1.5 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
                 selectedLanguage === "zh"
                   ? "bg-background text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
@@ -280,7 +279,7 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                 setUserSelectedLanguage("en");
                 setVisibleCount(PAGE_SIZE);
               }}
-              className={`px-3 py-1.5 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
                 selectedLanguage === "en"
                   ? "bg-background text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
@@ -293,7 +292,7 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                 setUserSelectedLanguage("other");
                 setVisibleCount(PAGE_SIZE);
               }}
-              className={`px-3 py-1.5 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
                 selectedLanguage === "other"
                   ? "bg-background text-foreground shadow-xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
@@ -319,14 +318,10 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                 { value: "views", label: t.gallery.sortViews },
                 { value: "alpha", label: t.gallery.sortAlpha },
               ]}
-              className="w-auto h-9 text-xs sm:text-sm bg-muted/20 border-border py-1 px-3"
+              className="w-auto h-9 text-sm bg-muted/20 border-border px-3"
               aria-label={t.gallery.sortBy}
             />
           </div>
-
-          <span className="text-xs sm:text-sm text-muted-foreground hidden lg:inline whitespace-nowrap">
-            {t.gallery.totalCount.replace("{count}", String(filteredProjects.length))}
-          </span>
 
           <div className="flex items-center border border-border rounded-md p-0.5 bg-muted/30">
             <Button
@@ -353,9 +348,9 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
 
       {/* Selected tag chip & Tag cloud */}
       {(selectedTag || allTags.length > 0) && (
-        <div className="flex items-center gap-2 w-full overflow-x-auto text-xs min-w-0 max-w-full pb-1 scrollbar-none">
+        <div className="flex items-center gap-2 w-full overflow-x-auto text-xs min-w-0 max-w-full pb-1 scrollbar-none max-sm:[mask-image:linear-gradient(to_right,#000_calc(100%-2rem),transparent)]">
           {selectedTag ? (
-            <Badge variant="secondary" className="gap-1.5 px-2.5 py-1 text-xs">
+            <Badge variant="secondary" className="gap-1.5 px-2.5 py-1 text-xs shrink-0 whitespace-nowrap">
               <span>#{selectedTag}</span>
               <button
                 onClick={() => {
@@ -376,7 +371,7 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                 aria-pressed={selectedTag === tag}
                 className={cn(
                   badgeVariants({ variant: "outline" }),
-                  "cursor-pointer hover:bg-muted/60 text-muted-foreground px-2.5 py-1"
+                  "cursor-pointer hover:bg-muted/60 text-muted-foreground px-2.5 py-1 shrink-0 whitespace-nowrap"
                 )}
                 onClick={() => {
                   setSelectedTag(tag);
@@ -440,7 +435,7 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                       <CategoryIcon className="w-3.5 h-3.5" />
                       <span>{cat.label}</span>
                     </Badge>
-                    <Badge variant="subtle" className="text-xs px-2 backdrop-blur-md bg-black/60 border-neutral-800 text-neutral-300 font-mono uppercase">
+                    <Badge variant="subtle" className="text-xs px-2 backdrop-blur-md bg-black/60 border-neutral-800 text-neutral-300 uppercase">
                       {p.language || "zh"}
                     </Badge>
                     {p.isGlobalPinned && (
@@ -454,7 +449,7 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                   <button
                     onClick={(e) => handleShare(p.slug, e)}
                     title={t.runner.copyLink}
-                    className="absolute top-2.5 right-2.5 p-1.5 rounded-md bg-black/60 hover:bg-black/80 text-neutral-300 hover:text-white border border-neutral-800 backdrop-blur-md transition-colors cursor-pointer z-20"
+                    className="absolute top-2.5 right-2.5 h-8 w-8 inline-flex items-center justify-center rounded-md bg-black/60 hover:bg-black/80 text-neutral-300 hover:text-white border border-neutral-800 backdrop-blur-md transition-colors cursor-pointer z-20"
                   >
                     {copiedSlug === p.slug ? (
                       <Check className="w-3.5 h-3.5 text-emerald-400" />
@@ -510,33 +505,24 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                 )}
 
                 {/* Card Footer */}
-                <CardFooter className="p-4 pt-2.5 mt-auto border-t border-border/40 flex items-center justify-between text-xs text-muted-foreground">
+                <CardFooter className="p-4 pt-2.5 mt-auto border-t border-border/40 flex items-center text-xs text-muted-foreground">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 font-mono">
-                      <Eye className="w-3.5 h-3.5 text-muted-foreground" /> {p.viewCount || 0}
+                    <span className="inline-flex items-center gap-1">
+                      <Eye className="w-3.5 h-3.5" /> {p.viewCount || 0}
                     </span>
                     <span>•</span>
                     <span className="inline-flex items-center gap-1">
                       {p.assetType === "single_html" ? (
                         <>
-                          <FileCode2 className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" /> {t.gallery.singleHtml}
+                          <FileCode2 className="w-3.5 h-3.5" /> {t.gallery.singleHtml}
                         </>
                       ) : (
                         <>
-                          <FolderArchive className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" /> {t.gallery.zipBundle}
+                          <FolderArchive className="w-3.5 h-3.5" /> {t.gallery.zipBundle}
                         </>
                       )}
                     </span>
                   </div>
-
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-8 px-3 text-xs font-medium"
-                    render={<Link href={`/p/${p.slug}`} />}
-                  >
-                    {t.gallery.openDirect} <ExternalLink className="w-3.5 h-3.5 ml-1" />
-                  </Button>
                 </CardFooter>
               </Card>
             );
@@ -565,7 +551,7 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
                       >
                         {p.title}
                       </Link>
-                      <Badge variant="outline" className="text-xs px-2 py-0.5 font-mono uppercase text-muted-foreground border-border">
+                      <Badge variant="outline" className="text-xs px-2 py-0.5 uppercase text-muted-foreground border-border">
                         {p.language || "zh"}
                       </Badge>
                       {p.isGlobalPinned && (
@@ -616,9 +602,9 @@ export default function ShowcaseGallery({ initialProjects, initialLocale }: Show
         <div className="flex flex-col items-center justify-center pt-8 pb-4">
           <Button
             variant="outline"
-            size="default"
+            size="lg"
             onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-            className="h-10 px-6 text-sm font-mono border-border/80 hover:bg-muted/50 transition-all cursor-pointer shadow-xs"
+            className="px-6 border-border/80 hover:bg-muted/50 transition-colors cursor-pointer shadow-xs"
           >
             <span>{t.gallery.loadMore || (locale === "zh" ? "加载更多项目" : "Load More")}</span>
             <span className="text-xs text-muted-foreground ml-2 font-sans">

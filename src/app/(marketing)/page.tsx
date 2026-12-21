@@ -3,6 +3,7 @@ import { getAllProjects } from "@/db";
 import ShowcaseGallery from "@/components/showcase-gallery";
 import { HeroSection } from "@/components/hero-section";
 import { FaqSection } from "@/components/faq-section";
+import { PageContainer } from "@/components/page-container";
 import { getCurrentUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getSiteUrl } from "@/lib/site-url";
@@ -82,9 +83,9 @@ export default async function HomePage() {
       <HeroSection />
 
       {/* Main Showcase Gallery */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8">
+      <PageContainer as="main" className="flex-1 py-8 sm:py-10">
         <ShowcaseGallery initialProjects={projects.map(toPublicProjectCard)} />
-      </main>
+      </PageContainer>
 
       {/* Frequently Asked Questions & SEO Intent Section */}
       <FaqSection />

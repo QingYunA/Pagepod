@@ -296,7 +296,7 @@ export function InstantUploadCard({ initialLocale }: { initialLocale?: Locale })
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto">
+    <div className="w-full">
       {/* Secret Leak Warning Dialog */}
       {pendingSecretFile && (
         <div className="mb-4 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5 text-foreground space-y-3 transition-all duration-200">
@@ -366,11 +366,11 @@ export function InstantUploadCard({ initialLocale }: { initialLocale?: Locale })
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`group relative rounded-2xl border transition-all duration-200 ${
+        className={`group relative rounded-xl border transition-colors duration-200 ${
           isDragging
             ? "border-primary bg-primary/5 ring-4 ring-primary/10 shadow-md"
             : "border-border/80 bg-card/60 backdrop-blur-sm hover:border-border/90 hover:bg-card/80 shadow-xs"
-        } ${!uploadedResult ? "py-10 sm:py-14 px-6 sm:px-12" : "p-6 sm:p-8"}`}
+        } ${!uploadedResult ? "p-5 sm:p-6 lg:px-8" : "p-6 sm:p-8"}`}
       >
         <input
           ref={fileInputRef}
@@ -381,147 +381,148 @@ export function InstantUploadCard({ initialLocale }: { initialLocale?: Locale })
         />
 
         {!uploadedResult ? (
-          <div className="flex flex-col items-center text-center space-y-5">
-            {/* Larger Cloud Upload Icon - clickable with hover zoom */}
-            <button
-              type="button"
-              disabled={isPending}
-              onClick={() => fileInputRef.current?.click()}
-              aria-label={isZh ? "选择 HTML 文件" : "Select HTML File"}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-border/70 bg-muted/40 flex items-center justify-center text-muted-foreground shadow-2xs transition-all duration-200 group-hover:scale-105 group-hover:border-foreground/30 group-hover:text-foreground cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {isPending ? (
-                <Loader2 className="w-7 h-7 sm:w-8 sm:h-8 animate-spin text-foreground" />
-              ) : (
-                <UploadCloud className="w-7 h-7 sm:w-8 sm:h-8 text-foreground/80 group-hover:text-foreground transition-colors" />
-              )}
-            </button>
+          <div className="space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-10 text-center lg:text-left">
+              <div className="flex flex-col lg:flex-row items-center gap-3 lg:gap-5 min-w-0">
+                <button
+                  type="button"
+                  disabled={isPending}
+                  onClick={() => fileInputRef.current?.click()}
+                  aria-label={isZh ? "选择 HTML 文件" : "Select HTML File"}
+                  className="w-12 h-12 rounded-xl border border-border/70 bg-muted/40 flex items-center justify-center text-muted-foreground transition-colors duration-200 group-hover:border-foreground/30 group-hover:text-foreground cursor-pointer shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {isPending ? (
+                    <Loader2 className="w-6 h-6 animate-spin text-foreground" />
+                  ) : (
+                    <UploadCloud className="w-6 h-6 text-foreground/80 group-hover:text-foreground transition-colors" />
+                  )}
+                </button>
 
-            {/* Headline and Subtitle */}
-            <div className="space-y-1.5 max-w-md">
-              <h2 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight">
-                {isZh
-                  ? "拖拽 HTML 文件 即刻获取分享链接"
-                  : "Upload HTML file and get an instant shareable link"}
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                {isZh
-                  ? "无需登录 · 单文件 HTML 最大 2MB · 3 秒生成安全沙箱链接"
-                  : "Zero setup · Single HTML up to 2MB · Ready in 3 seconds"}
-              </p>
-            </div>
+                <div className="space-y-1 min-w-0">
+                  <h2 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight">
+                    {isZh
+                      ? "拖拽 HTML 文件，即刻获取分享链接"
+                      : "Upload an HTML file and get a shareable link"}
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    {isZh
+                      ? "无需登录 · 单文件 HTML 最大 2MB · 3 秒生成安全沙箱链接"
+                      : "No sign-in · Single HTML up to 2MB · Ready in 3 seconds"}
+                  </p>
+                </div>
+              </div>
 
-            {/* Visibility Mode Selector */}
-            <div className="flex items-center justify-center p-1 rounded-xl border border-border/80 bg-muted/40 text-xs sm:text-sm w-fit mx-auto select-none">
-              <button
-                type="button"
-                onClick={() => setVisibility("unlisted")}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-all font-medium cursor-pointer text-xs ${
-                  visibility === "unlisted"
-                    ? "bg-background text-foreground shadow-xs border border-border/70"
-                    : "text-muted-foreground hover:text-foreground border border-transparent"
-                }`}
-              >
-                <Lock className="w-3.5 h-3.5 text-emerald-500" />
-                <span>{isZh ? "仅凭链接访问 (口令保护)" : "Unlisted (Token Protected)"}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setVisibility("public")}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-all font-medium cursor-pointer text-xs ${
-                  visibility === "public"
-                    ? "bg-background text-foreground shadow-xs border border-border/70"
-                    : "text-muted-foreground hover:text-foreground border border-transparent"
-                }`}
-              >
-                <Globe className="w-3.5 h-3.5 text-primary" />
-                <span>{isZh ? "公开展示 (画廊收录)" : "Public (Showcase Index)"}</span>
-              </button>
+              <div className="flex flex-col items-center lg:items-end gap-3 w-full lg:w-auto shrink-0">
+                <div className="flex items-center p-0.5 rounded-lg border border-border/80 bg-muted/40 w-fit select-none">
+                  <button
+                    type="button"
+                    onClick={() => setVisibility("unlisted")}
+                    className={`flex items-center gap-1.5 h-8 px-3 rounded-md transition-colors font-medium cursor-pointer text-xs ${
+                      visibility === "unlisted"
+                        ? "bg-background text-foreground shadow-xs border border-border/70"
+                        : "text-muted-foreground hover:text-foreground border border-transparent"
+                    }`}
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>{isZh ? "仅凭链接访问" : "Link only"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setVisibility("public")}
+                    className={`flex items-center gap-1.5 h-8 px-3 rounded-md transition-colors font-medium cursor-pointer text-xs ${
+                      visibility === "public"
+                        ? "bg-background text-foreground shadow-xs border border-border/70"
+                        : "text-muted-foreground hover:text-foreground border border-transparent"
+                    }`}
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>{isZh ? "公开到画廊" : "Public gallery"}</span>
+                  </button>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-stretch gap-2 w-full sm:w-auto">
+                  <Button
+                    size="lg"
+                    disabled={isPending}
+                    className="w-full sm:w-auto"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    {isPending ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        {isZh ? "正在生成链接..." : "Generating Link..."}
+                      </>
+                    ) : isZh ? (
+                      "选择 HTML 文件"
+                    ) : (
+                      "Select HTML File"
+                    )}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    disabled={isPending}
+                    aria-expanded={showPaste}
+                    className="w-full sm:w-auto"
+                    onClick={() => setShowPaste((v) => !v)}
+                  >
+                    {isZh ? "粘贴 HTML 代码" : "Paste HTML"}
+                  </Button>
+                </div>
+              </div>
             </div>
 
             {errorMsg && (
-              <p className="text-xs text-destructive font-medium px-3 py-1.5 rounded-md bg-destructive/10 border border-destructive/20 max-w-lg text-center">
+              <p className="text-xs text-destructive font-medium px-3 py-1.5 rounded-md bg-destructive/10 border border-destructive/20 text-center">
                 {errorMsg}
               </p>
             )}
 
-            {/* CTA Button */}
-            <div className="pt-1 flex items-center gap-3">
-              <Button
-                variant="outline"
-                size="default"
-                disabled={isPending}
-                className="h-10 text-sm font-medium px-6 shadow-xs border-border/80"
-                onClick={() => fileInputRef.current?.click()}
-              >
-                {isPending ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                    {isZh ? "正在生成链接..." : "Generating Link..."}
-                  </>
-                ) : isZh ? (
-                  "选择 HTML 文件"
-                ) : (
-                  "Select HTML File"
-                )}
-              </Button>
-            </div>
-
-            <div className="w-full max-w-lg space-y-3">
-              <button
-                type="button"
-                disabled={isPending}
-                onClick={() => setShowPaste((v) => !v)}
-                className="text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline cursor-pointer"
-              >
-                {isZh ? "或粘贴 HTML 代码" : "Or paste HTML"}
-              </button>
-              {showPaste && (
-                <div className="space-y-2 text-left">
-                  <Textarea
-                    value={pasteText}
-                    onChange={(e) => setPasteText(e.target.value)}
-                    disabled={isPending}
-                    rows={8}
-                    spellCheck={false}
-                    placeholder={isZh ? "在此粘贴完整的 HTML 代码" : "Paste your full HTML code here"}
-                    className="font-mono text-xs"
-                  />
-                  <div className="flex justify-end">
-                    <Button
-                      size="default"
-                      disabled={isPending || !pasteText.trim()}
-                      onClick={handlePasteSubmit}
-                    >
-                      {isPending ? (
-                        <>
-                          <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
-                          {isZh ? "正在生成链接..." : "Generating Link..."}
-                        </>
-                      ) : isZh ? (
-                        "生成链接"
-                      ) : (
-                        "Get link"
-                      )}
-                    </Button>
-                  </div>
+            {showPaste && (
+              <div className="space-y-2 text-left">
+                <Textarea
+                  value={pasteText}
+                  onChange={(e) => setPasteText(e.target.value)}
+                  disabled={isPending}
+                  rows={8}
+                  spellCheck={false}
+                  placeholder={isZh ? "在此粘贴完整的 HTML 代码" : "Paste your full HTML code here"}
+                  className="font-mono text-xs"
+                />
+                <div className="flex justify-end">
+                  <Button
+                    size="default"
+                    disabled={isPending || !pasteText.trim()}
+                    onClick={handlePasteSubmit}
+                  >
+                    {isPending ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                        {isZh ? "正在生成链接..." : "Generating Link..."}
+                      </>
+                    ) : isZh ? (
+                      "生成链接"
+                    ) : (
+                      "Get link"
+                    )}
+                  </Button>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-5 w-full max-w-3xl mx-auto">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 {uploadedResult.visibility === "unlisted" ? (
-                  <Badge variant="outline" className="text-xs font-mono px-2.5 py-1 border-emerald-500/30 text-emerald-500 bg-emerald-500/5 flex items-center gap-1.5">
+                  <Badge variant="outline" className="text-xs px-2.5 py-1 border-emerald-500/30 text-emerald-500 bg-emerald-500/5 flex items-center gap-1.5">
                     <Lock className="w-3 h-3" />
-                    <span>UNLISTED · PROTECTED</span>
+                    <span>{isZh ? "仅凭链接 · 口令保护" : "Link only · Token protected"}</span>
                   </Badge>
                 ) : (
-                  <Badge variant="outline" className="text-xs font-mono px-2.5 py-1 border-blue-500/30 text-blue-500 bg-blue-500/5 flex items-center gap-1.5">
+                  <Badge variant="outline" className="text-xs px-2.5 py-1 border-blue-500/30 text-blue-500 bg-blue-500/5 flex items-center gap-1.5">
                     <Globe className="w-3 h-3" />
-                    <span>PUBLIC SHOWCASE</span>
+                    <span>{isZh ? "已公开到画廊" : "Public gallery"}</span>
                   </Badge>
                 )}
                 <span className="text-sm font-medium text-foreground truncate max-w-[280px] sm:max-w-md">
