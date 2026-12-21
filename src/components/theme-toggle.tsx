@@ -8,7 +8,7 @@ import { useLanguage } from "@/lib/i18n/context";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const { locale } = useLanguage();
+  const { t } = useLanguage();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -18,16 +18,14 @@ export function ThemeToggle() {
   if (!mounted) {
     return (
       <Button variant="ghost" size="icon" className="text-muted-foreground">
-        <span className="sr-only">Toggle theme</span>
+        <span className="sr-only">{t.common.toggleTheme}</span>
       </Button>
     );
   }
 
   // Use resolvedTheme so the icon reflects the actual applied theme (handles "system")
   const isDark = resolvedTheme === "dark";
-  const titleText = isDark
-    ? (locale === "zh" ? "切换为浅色模式" : "Switch to light mode")
-    : (locale === "zh" ? "切换为深色模式" : "Switch to dark mode");
+  const titleText = isDark ? t.common.switchToLight : t.common.switchToDark;
 
   return (
     <Button
@@ -52,7 +50,7 @@ export function ThemeToggle() {
             : "scale-100 rotate-0 opacity-100 filter-none"
         }`}
       />
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{t.common.toggleTheme}</span>
     </Button>
   );
 }

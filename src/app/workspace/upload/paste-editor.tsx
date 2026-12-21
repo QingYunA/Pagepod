@@ -23,7 +23,7 @@ export function PasteEditor({ value, onChange }: PasteEditorProps) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={t.upload.pastePlaceholder}
-        className="bg-neutral-950 border-border font-mono resize-y text-neutral-200 placeholder:text-neutral-400 text-sm"
+        className="font-mono resize-y text-sm"
       />
     </div>
   );

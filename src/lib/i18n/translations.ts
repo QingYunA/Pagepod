@@ -4,6 +4,10 @@ export const translations = {
   zh: {
     common: {
       close: "关闭",
+      toggleTheme: "切换主题",
+      switchToLight: "切换为浅色模式",
+      switchToDark: "切换为深色模式",
+      switchLanguage: "切换为英文",
     },
     nav: {
       home: "首页",
@@ -174,6 +178,7 @@ export const translations = {
       placeholder: "粘贴访问口令，例如 sec_...",
       unlock: "解锁",
       tip: "访问口令可在作者最初分享的链接中找到。",
+      invalid: "访问口令不正确，请检查后重试。",
     },
     projectGate: {
       removedTitle: "项目已下架",
@@ -379,6 +384,7 @@ export const translations = {
       profileTitle: "个人资料",
       profileDesc: "当前登录账号的基础识别信息",
       userId: "用户 UID",
+      copyUserId: "复制用户 UID",
       email: "邮箱地址",
       displayName: "显示名称",
       connectedAccountsTitle: "已关联的登录方式",
@@ -931,6 +937,10 @@ export const translations = {
   en: {
     common: {
       close: "Close",
+      toggleTheme: "Toggle theme",
+      switchToLight: "Switch to light mode",
+      switchToDark: "Switch to dark mode",
+      switchLanguage: "Switch to Chinese",
     },
     nav: {
       home: "Home",
@@ -1101,6 +1111,7 @@ export const translations = {
       placeholder: "Paste access token, e.g. sec_...",
       unlock: "Unlock",
       tip: "The access token is in the original share link from the project author.",
+      invalid: "That access token is not valid. Check it and try again.",
     },
     projectGate: {
       removedTitle: "Project removed",
@@ -1306,6 +1317,7 @@ export const translations = {
       profileTitle: "Profile Information",
       profileDesc: "Basic identification details for your current logged-in account",
       userId: "User ID",
+      copyUserId: "Copy User ID",
       email: "Email Address",
       displayName: "Display Name",
       connectedAccountsTitle: "Connected Accounts",

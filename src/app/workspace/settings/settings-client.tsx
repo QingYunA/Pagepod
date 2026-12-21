@@ -361,7 +361,8 @@ export default function SettingsClient({
               <button
                 type="button"
                 onClick={copyUid}
-                title="Copy User ID"
+                title={t.settings.copyUserId}
+                aria-label={t.settings.copyUserId}
                 className="text-muted-foreground hover:text-foreground transition-colors p-0.5 cursor-pointer ml-1"
               >
                 {copiedUid ? (

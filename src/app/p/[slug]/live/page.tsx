@@ -35,5 +35,5 @@ export default async function LiveProjectRunnerPage({ params, searchParams }: Pa
     getCurrentUser(),
   ]);
 
-  return renderProjectPage({ slug, token, currentUser });
+  return renderProjectPage({ slug, token: typeof token === "string" ? token : undefined, currentUser });
 }

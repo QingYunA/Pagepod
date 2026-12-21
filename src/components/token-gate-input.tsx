@@ -9,22 +9,25 @@ import { useLanguage } from "@/lib/i18n/context";
 
 interface TokenGateInputProps {
   slug: string;
+  rejectedToken?: string;
 }
 
-export function TokenGateInput({ slug }: TokenGateInputProps) {
+export function TokenGateInput({ slug, rejectedToken }: TokenGateInputProps) {
   const { t } = useLanguage();
-  const [token, setToken] = useState("");
+  const [token, setToken] = useState(rejectedToken ?? "");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanToken = token.trim();
-    if (!cleanToken) return;
+    if (!cleanToken || cleanToken === rejectedToken) return;
 
     setIsSubmitting(true);
     router.push(`/p/${slug}?token=${encodeURIComponent(cleanToken)}`);
   };
+
+  const showError = Boolean(rejectedToken) && token.trim() === rejectedToken;
 
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-3">
@@ -35,6 +38,8 @@ export function TokenGateInput({ slug }: TokenGateInputProps) {
             type="text"
             placeholder={t.tokenGate.placeholder}
             aria-label={t.tokenGate.placeholder}
+            aria-invalid={showError || undefined}
+            aria-describedby={showError ? "token-gate-error" : undefined}
             value={token}
             onChange={(e) => setToken(e.target.value)}
             className="pl-9 h-9 text-sm font-mono placeholder:font-sans bg-card"
@@ -44,7 +49,7 @@ export function TokenGateInput({ slug }: TokenGateInputProps) {
         <Button
           type="submit"
           size="sm"
-          disabled={isSubmitting || !token.trim()}
+          disabled={isSubmitting || !token.trim() || showError}
           className="h-9 px-3 text-sm gap-1"
         >
           {isSubmitting ? (
@@ -57,9 +62,15 @@ export function TokenGateInput({ slug }: TokenGateInputProps) {
           )}
         </Button>
       </div>
-      <p className="text-xs text-muted-foreground text-left">
-        {t.tokenGate.tip}
-      </p>
+      {showError ? (
+        <p id="token-gate-error" role="alert" className="text-xs text-destructive text-left">
+          {t.tokenGate.invalid}
+        </p>
+      ) : (
+        <p className="text-xs text-muted-foreground text-left">
+          {t.tokenGate.tip}
+        </p>
+      )}
     </form>
   );
 }
