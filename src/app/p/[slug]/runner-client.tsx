@@ -11,13 +11,13 @@ import {
   Maximize2,
   Minimize2,
   ExternalLink,
-  Code2,
+  FileCode,
   Share2,
   Check,
   Copy,
   Info,
   Lock,
-  Code,
+  AppWindow,
   Sparkles,
   Loader2,
   ChevronRight,
@@ -31,6 +31,7 @@ import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import { useLanguage } from "@/lib/i18n/context";
+import { toCategoryId } from "@/lib/categories";
 import { AntiBounceDrawer } from "@/components/anti-bounce-drawer";
 import {
   Dialog,
@@ -122,6 +123,7 @@ export default function RunnerClient({
   }/raw/${project.slug}/${tokenQuery}" width="100%" height="600" frameborder="0" sandbox="allow-scripts allow-forms allow-downloads allow-popups allow-modals" allow="fullscreen; clipboard-write" allowfullscreen></iframe>`;
 
   const isPrivate = project.visibility === "private";
+  const categoryName = t.categories[toCategoryId(project.category || "others")];
 
   return (
     <div
@@ -133,7 +135,7 @@ export default function RunnerClient({
       }
     >
       {/* Top Controls Bar */}
-      <header className="h-12 border-b border-border px-3 sm:px-4 flex items-center justify-between gap-2 shrink-0 bg-background/95 backdrop-blur-xs sticky top-0 z-30">
+      <header className="h-12 border-b border-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 shrink-0 bg-background/95 backdrop-blur-xs sticky top-0 z-30">
         {/* Left: Back & Project Title */}
         <div className="flex items-center gap-2 min-w-0">
           <Button
@@ -156,18 +158,18 @@ export default function RunnerClient({
               </h1>
             )}
             {isPrivate ? (
-              <Badge variant="secondary" className="text-xs px-2 py-0.5 gap-1 text-amber-600 dark:text-amber-400 border-amber-500/30">
+              <Badge variant="secondary" className="text-xs px-2 py-0.5 gap-1 text-amber-700 dark:text-amber-400 border-amber-500/30">
                 <Lock className="w-3 h-3" />
                 <span>{t.runner.privateBadge}</span>
               </Badge>
             ) : project.visibility === "unlisted" ? (
-              <Badge variant="secondary" className="text-xs px-2 py-0.5 gap-1 text-zinc-300 border-zinc-700 bg-zinc-800/80">
-                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+              <Badge variant="secondary" className="text-xs px-2 py-0.5 gap-1">
+                <ShieldCheck className="w-3 h-3" />
                 <span>{t.runner.unlistedBadge}</span>
               </Badge>
             ) : (
               <Badge variant="outline" className="hidden sm:inline-flex text-xs px-2 py-0.5">
-                {project.category}
+                {categoryName}
               </Badge>
             )}
             <Button
@@ -234,25 +236,27 @@ export default function RunnerClient({
 
           <Button
             variant={showCode ? "secondary" : "ghost"}
-            size="icon"
-            className="h-8 w-8 text-muted-foreground hover:text-foreground"
+            size="sm"
+            className="h-8 w-8 px-0 lg:w-auto lg:px-2.5 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
             onClick={() => setShowCode(true)}
             title={t.runner.sourceCode}
             aria-label={t.runner.sourceCode}
           >
-            <Code2 className="w-3.5 h-3.5" />
+            <FileCode className="w-3.5 h-3.5" />
+            <span className="hidden lg:inline">{t.runner.sourceShort}</span>
           </Button>
 
           {!isPrivate && (
             <Button
               variant={showEmbed ? "secondary" : "ghost"}
-              size="icon"
-              className="h-8 w-8 text-muted-foreground hover:text-foreground"
+              size="sm"
+              className="h-8 w-8 px-0 lg:w-auto lg:px-2.5 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
               onClick={() => setShowEmbed(true)}
               title={t.runner.embed}
               aria-label={t.runner.embed}
             >
-              <Code className="w-3.5 h-3.5" />
+              <AppWindow className="w-3.5 h-3.5" />
+              <span className="hidden lg:inline">{t.runner.embed}</span>
             </Button>
           )}
 
@@ -302,12 +306,12 @@ export default function RunnerClient({
 
       {/* Info & Related Projects Popover Banner */}
       {showInfo && (
-        <div className="bg-card/95 backdrop-blur-md border-b border-border px-4 py-3 flex flex-col gap-3 text-xs text-muted-foreground z-20 shadow-md">
+        <div className="bg-card/95 backdrop-blur-md border-b border-border px-4 sm:px-6 lg:px-8 py-3 flex flex-col gap-3 text-xs text-muted-foreground z-20">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-4 text-xs">
               <div>
                 <span className="text-muted-foreground">{t.runner.category}</span>{" "}
-                <span className="text-foreground font-medium">{project.category}</span>
+                <span className="text-foreground font-medium">{categoryName}</span>
               </div>
               <div>
                 <span className="text-muted-foreground">{t.runner.status}</span>{" "}
@@ -348,7 +352,7 @@ export default function RunnerClient({
                     className="p-2 rounded border border-border/60 bg-muted/20 hover:bg-muted/60 transition-colors flex flex-col gap-1"
                   >
                     <span className="text-xs font-medium text-foreground truncate">{rel.title}</span>
-                    <span className="text-xs text-muted-foreground">{rel.category}</span>
+                    <span className="text-xs text-muted-foreground">{t.categories[toCategoryId(rel.category || "others")]}</span>
                   </Link>
                 ))}
               </div>
@@ -370,17 +374,14 @@ export default function RunnerClient({
             device === "desktop"
               ? "w-full h-full max-w-none rounded-none border-0"
               : device === "tablet"
-              ? "w-[768px] max-w-full rounded-lg shadow-lg border border-border overflow-hidden my-auto h-[95%] bg-card"
-              : "w-[375px] max-w-full rounded-lg shadow-lg border border-border overflow-hidden my-auto h-[95%] bg-card"
+              ? "w-[768px] max-w-full rounded-lg shadow-sm border border-border overflow-hidden my-auto h-[95%] bg-card"
+              : "w-[375px] max-w-full rounded-lg shadow-sm border border-border overflow-hidden my-auto h-[95%] bg-card"
           }`}
         >
           {device !== "desktop" && (
             <div className="h-6 bg-muted/50 flex items-center justify-between px-3 shrink-0 border-b border-border select-none">
               <span className="text-xs font-mono text-muted-foreground tracking-tight">
                 {device === "tablet" ? "768 × 1024" : "375 × 667"}
-              </span>
-              <span className="text-xs font-mono text-muted-foreground uppercase">
-                {device}
               </span>
             </div>
           )}
@@ -403,7 +404,7 @@ export default function RunnerClient({
             >
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card/90 shadow-xs">
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-muted-foreground" />
-                <span className="text-xs font-mono text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {t.runner.initializingSandbox}
                 </span>
               </div>
@@ -431,7 +432,7 @@ export default function RunnerClient({
               href="/"
               target="_blank"
               title="Hosted on Pagepod - Free HTML Sandbox"
-              className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-background/80 backdrop-blur-md border border-border text-xs font-mono text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all shadow-xs"
+              className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-background/80 backdrop-blur-md border border-border text-xs text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 group-hover:animate-pulse" />
               <span>Hosted on <strong className="font-semibold text-foreground">Pagepod</strong></span>
@@ -473,7 +474,7 @@ export default function RunnerClient({
         <DialogContent className="max-w-xl border-border bg-card">
           <DialogHeader className="space-y-1.5">
             <DialogTitle className="text-base font-semibold flex items-center gap-2">
-              <Code className="w-4 h-4 text-emerald-500" />
+              <AppWindow className="w-4 h-4 text-muted-foreground" />
               <span>{t.runner.embedTitle}</span>
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">

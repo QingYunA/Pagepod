@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   ChevronRight,
@@ -11,8 +13,10 @@ import {
   Award,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import type { Project } from "@/db/schema";
-import type { PublicProjectCard } from "@/lib/public-project";
+import { PageContainer } from "@/components/page-container";
+import { useLanguage } from "@/lib/i18n/context";
+import { toCategoryId } from "@/lib/categories";
+import type { PublicProjectCard, PublicRunnerProject } from "@/lib/public-project";
 import type { ProjectSeoProfile } from "@/data/projects-seo/types";
 
 function GithubIcon({ className = "w-3 h-3" }: { className?: string }) {
@@ -33,18 +37,9 @@ function GithubIcon({ className = "w-3 h-3" }: { className?: string }) {
   );
 }
 
-const CATEGORY_LOCALIZED: Record<string, { en: string; zh: string }> = {
-  tools: { en: "Tools", zh: "工具" },
-  games: { en: "Games", zh: "游戏" },
-  visualization: { en: "Visualization", zh: "可视化" },
-  prototypes: { en: "Prototypes", zh: "原型" },
-  ai: { en: "AI", zh: "AI" },
-  creative: { en: "Creative", zh: "创意" },
-};
-
 interface ProjectSeoSectionProps {
   profile: ProjectSeoProfile;
-  project: Project;
+  project: Pick<PublicRunnerProject, "slug" | "title" | "category" | "viewCount">;
   relatedProjects?: PublicProjectCard[];
   rawUrl?: string;
 }
@@ -55,136 +50,81 @@ export function ProjectSeoSection({
   relatedProjects = [],
   rawUrl,
 }: ProjectSeoSectionProps) {
-  const isZh = profile.language === "zh";
+  const { t, locale } = useLanguage();
+  const labels = t.projectSeo;
   const resolvedRawUrl = rawUrl || `/raw/${project.slug}/`;
-
-  const labels = isZh
-    ? {
-        home: "首页",
-        explore: "探索",
-        overview: "作品概览",
-        useCasesTitle: "核心用途与使用场景",
-        shortcutsTitle: "操作指南与快捷键",
-        faqTitle: "常见问题解答 (FAQ)",
-        provenanceTitle: "开源出处与合规授权",
-        relatedTitle: "同类作品推荐",
-        viewAll: "查看全部",
-        play: "运行体验",
-        offlineBadge: "纯前端安全沙箱",
-        zeroInstallBadge: "免安装秒开",
-        authorPrefix: "原作者",
-        upstreamPrefix: "开源出处",
-        sourceInspection: "源码审查",
-      }
-    : {
-        home: "Home",
-        explore: "Explore",
-        overview: "Overview",
-        useCasesTitle: "Key Capabilities & Use Cases",
-        shortcutsTitle: "How to Use & Shortcuts",
-        faqTitle: "Frequently Asked Questions (FAQ)",
-        provenanceTitle: "Open Source Provenance & License",
-        relatedTitle: "Related Projects",
-        viewAll: "View all in",
-        play: "Play",
-        offlineBadge: "Hardened Sandbox",
-        zeroInstallBadge: "Zero-Install Instant Run",
-        authorPrefix: "Author",
-        upstreamPrefix: "Upstream Source",
-        sourceInspection: "Inspect Source",
-      };
-
-  const localizedCategory = project.category
-    ? CATEGORY_LOCALIZED[project.category]?.[isZh ? "zh" : "en"] || project.category
-    : isZh
-    ? "工具"
-    : "Tools";
+  const contentLang = profile.language === "zh" ? "zh-CN" : "en";
+  const categoryName = t.categories[toCategoryId(project.category || "tools")];
+  const headline =
+    locale === "zh" && profile.headline.startsWith(`${project.title} - Free `)
+      ? project.title
+      : profile.headline;
 
   return (
-    <section
-      aria-label={labels.overview}
-      className="w-full bg-background border-t border-border/80 py-12 px-4 sm:px-8 transition-colors"
-    >
-      <div className="max-w-5xl mx-auto space-y-12">
-        {/* 1. Breadcrumbs for Google hierarchy */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
+    <div className="w-full border-t border-border bg-background">
+      <PageContainer as="section" aria-label={labels.overview} className="space-y-12 py-12">
+        <nav aria-label={labels.breadcrumb} className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">
             {labels.home}
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           <Link href="/explore" className="hover:text-foreground transition-colors">
             {labels.explore}
           </Link>
           {project.category && (
             <>
-              <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
               <Link
                 href={`/explore/${project.category}`}
-                className="hover:text-foreground transition-colors font-medium capitalize"
+                className="hover:text-foreground transition-colors font-medium"
               >
-                {localizedCategory}
+                {categoryName}
               </Link>
             </>
           )}
-          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="text-foreground font-medium truncate max-w-[220px]">
             {project.title}
           </span>
         </nav>
 
-        {/* 2. Hero Header & Overview */}
         <div className="space-y-4 pb-8 border-b border-border">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="text-xs font-mono uppercase">
-              {localizedCategory}
-            </Badge>
-            <Badge variant="secondary" className="text-xs font-mono">
-              {labels.offlineBadge}
-            </Badge>
-            <Badge variant="secondary" className="text-xs font-mono">
-              {labels.zeroInstallBadge}
-            </Badge>
-            {profile.license && (
-              <Badge variant="outline" className="text-xs font-mono text-muted-foreground">
-                {profile.license}
-              </Badge>
-            )}
-            <span className="text-xs text-muted-foreground font-mono ml-auto">
-              {project.viewCount} {isZh ? "次浏览" : "views"}
+            <Badge variant="outline">{categoryName}</Badge>
+            {profile.license && <Badge variant="outline">{profile.license}</Badge>}
+            <span className="text-xs text-muted-foreground ml-auto">
+              {project.viewCount} {t.gallery.views}
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight">
-            {profile.headline}
+          <h1
+            lang={headline === profile.headline ? contentLang : undefined}
+            className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-tight"
+          >
+            {headline}
           </h1>
 
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl">
+          <p lang={contentLang} className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl">
             {profile.summary}
           </p>
 
-          {/* Keywords pill row */}
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>{labels.sandboxLine}</span>
+          </p>
+
           {profile.secondaryKeywords.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-xs text-muted-foreground font-mono mr-1">
-                {isZh ? "相关检索:" : "Related keywords:"}
-              </span>
-              {profile.secondaryKeywords.map((kw) => (
-                <span
-                  key={kw}
-                  className="px-2 py-0.5 rounded-md bg-muted text-muted-foreground text-xs font-mono"
-                >
-                  #{kw}
-                </span>
-              ))}
-            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              <span className="font-medium">{labels.relatedSearches}</span>{" "}
+              {profile.secondaryKeywords.join(" · ")}
+            </p>
           )}
         </div>
 
-        {/* 3. Key Capabilities & Use Cases */}
-        <div className="space-y-4">
+        <div lang={contentLang} className="space-y-4">
           <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span>{labels.useCasesTitle}</span>
+            <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
+            <span lang={locale === "zh" ? "zh-CN" : "en"}>{labels.useCasesTitle}</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {profile.useCases.map((uc, idx) => (
@@ -204,12 +144,11 @@ export function ProjectSeoSection({
           </div>
         </div>
 
-        {/* 4. How to Use & Shortcuts (if applicable) */}
         {profile.shortcuts && profile.shortcuts.length > 0 && (
-          <div className="space-y-4">
+          <div lang={contentLang} className="space-y-4">
             <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-              <Command className="w-4 h-4 text-primary" />
-              <span>{labels.shortcutsTitle}</span>
+              <Command className="w-4 h-4 text-primary" aria-hidden="true" />
+              <span lang={locale === "zh" ? "zh-CN" : "en"}>{labels.shortcutsTitle}</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               {profile.shortcuts.map((sc, idx) => (
@@ -217,7 +156,7 @@ export function ProjectSeoSection({
                   key={idx}
                   className="p-3 rounded-lg border border-border bg-card/40 flex items-center justify-between gap-3 text-xs"
                 >
-                  <kbd className="px-2 py-1 rounded bg-muted font-mono font-medium text-foreground border border-border/80 text-xs shrink-0 shadow-xs">
+                  <kbd className="px-2 py-1 rounded bg-muted font-mono font-medium text-foreground border border-border/80 text-xs shrink-0">
                     {sc.key}
                   </kbd>
                   <span className="text-muted-foreground text-right truncate">
@@ -229,11 +168,10 @@ export function ProjectSeoSection({
           </div>
         )}
 
-        {/* 5. Frequently Asked Questions (Crawler-friendly Details Accordion) */}
-        <div className="space-y-4">
+        <div lang={contentLang} className="space-y-4">
           <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-primary" />
-            <span>{labels.faqTitle}</span>
+            <HelpCircle className="w-4 h-4 text-primary" aria-hidden="true" />
+            <span lang={locale === "zh" ? "zh-CN" : "en"}>{labels.faqTitle}</span>
           </h2>
           <div className="divide-y divide-border border border-border rounded-xl bg-card/40 overflow-hidden">
             {profile.faqs.map((faq, idx) => (
@@ -253,16 +191,15 @@ export function ProjectSeoSection({
           </div>
         </div>
 
-        {/* 6. Open Source Provenance & Compliance Card */}
         <div className="p-5 sm:p-6 rounded-xl border border-border bg-card/50 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 font-semibold text-sm text-foreground">
-              <Award className="w-4 h-4 text-emerald-500" />
+              <Award className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
               <span>{labels.provenanceTitle}</span>
             </div>
             {profile.license && (
-              <Badge variant="outline" className="font-mono text-xs">
-                {profile.license} {isZh ? "开源协议" : "License"}
+              <Badge variant="outline">
+                {profile.license} {labels.licenseSuffix}
               </Badge>
             )}
           </div>
@@ -270,7 +207,7 @@ export function ProjectSeoSection({
           <div className="grid sm:grid-cols-3 gap-3 text-xs">
             {profile.author && (
               <div className="p-3 rounded-lg bg-muted/40 border border-border/60 flex flex-col gap-1">
-                <span className="text-muted-foreground font-mono">{labels.authorPrefix}</span>
+                <span className="text-muted-foreground">{labels.authorLabel}</span>
                 {profile.author.url ? (
                   <a
                     href={profile.author.url}
@@ -279,7 +216,7 @@ export function ProjectSeoSection({
                     className="font-medium text-foreground hover:underline inline-flex items-center gap-1 truncate"
                   >
                     <span>{profile.author.name}</span>
-                    <ExternalLink className="w-3 h-3 shrink-0" />
+                    <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
                   </a>
                 ) : (
                   <span className="font-medium text-foreground truncate">
@@ -291,7 +228,7 @@ export function ProjectSeoSection({
 
             {profile.upstreamUrl && (
               <div className="p-3 rounded-lg bg-muted/40 border border-border/60 flex flex-col gap-1">
-                <span className="text-muted-foreground font-mono">{labels.upstreamPrefix}</span>
+                <span className="text-muted-foreground">{labels.upstreamLabel}</span>
                 <a
                   href={profile.upstreamUrl}
                   target="_blank"
@@ -301,69 +238,49 @@ export function ProjectSeoSection({
                   {profile.upstreamUrl.includes("github.com") ? (
                     <GithubIcon className="w-3 h-3 shrink-0" />
                   ) : (
-                    <ExternalLink className="w-3 h-3 shrink-0" />
+                    <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
                   )}
                   <span className="truncate">
-                    {profile.upstreamUrl.includes("github.com")
-                      ? (isZh ? "GitHub 源码仓库" : "GitHub Repository")
-                      : (isZh ? "官方文档 / 源码出处" : "Official Source & Docs")}
+                    {profile.upstreamUrl.includes("github.com") ? labels.githubRepo : labels.officialSource}
                   </span>
-                  <ExternalLink className="w-3 h-3 shrink-0" />
+                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
                 </a>
               </div>
             )}
 
             <div className="p-3 rounded-lg bg-muted/40 border border-border/60 flex flex-col gap-1">
-              <span className="text-muted-foreground font-mono">{labels.sourceInspection}</span>
+              <span className="text-muted-foreground">{labels.sourceLabel}</span>
               <a
                 href={resolvedRawUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-foreground hover:underline inline-flex items-center gap-1 truncate"
               >
-                <Code2 className="w-3 h-3 shrink-0" />
-                <span>{isZh ? "独立单文件 HTML 源码" : "Raw Standalone HTML"}</span>
-                <ExternalLink className="w-3 h-3 shrink-0" />
+                <Code2 className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>{labels.rawHtml}</span>
+                <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <div className="pt-2 text-xs text-muted-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-border/50">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-              <span>
-                {isZh
-                  ? "遵循开源许可证声明。由 Pagepod 自动化沙箱隔离提供安全托管。"
-                  : "Compliant with upstream open-source licensing. Sandboxed and hosted on Pagepod."}
-              </span>
-            </span>
-            <code className="text-xs font-mono bg-muted px-2 py-0.5 rounded text-muted-foreground truncate max-w-sm">
-              iframe sandbox=&quot;allow-scripts...&quot;
-            </code>
-          </div>
+          <p className="pt-2 text-xs text-muted-foreground border-t border-border/50">
+            {labels.provenanceNote}
+          </p>
         </div>
 
-        {/* 7. Related Projects Showcase (Internal Link Powerhouse) */}
         {relatedProjects.length > 0 && (
           <div className="space-y-4 pt-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-primary" />
-                <span>
-                  {labels.relatedTitle}{" "}
-                  <span className="capitalize font-normal text-muted-foreground">
-                    ({project.category || "General"})
-                  </span>
-                </span>
+                <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
+                <span>{labels.relatedTitle}</span>
               </h2>
               <Link
                 href={project.category ? `/explore/${project.category}` : "/explore"}
                 className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1 font-medium"
               >
-                <span>
-                  {labels.viewAll} {project.category || "All"}
-                </span>
-                <ChevronRight className="w-3.5 h-3.5" />
+                <span>{labels.viewAllIn.replace("{category}", categoryName)}</span>
+                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
 
@@ -372,27 +289,24 @@ export function ProjectSeoSection({
                 <Link
                   key={rel.slug}
                   href={`/p/${rel.slug}`}
-                  className="group p-4 rounded-xl border border-border bg-card hover:border-foreground/30 transition-all flex flex-col justify-between shadow-xs"
+                  className="group p-4 rounded-xl border border-border bg-card hover:border-foreground/30 transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <Badge variant="outline" className="text-xs uppercase font-mono mb-2">
-                      {rel.category}
+                    <Badge variant="outline" className="mb-2">
+                      {t.categories[toCategoryId(rel.category || "others")]}
                     </Badge>
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-foreground line-clamp-1 mb-1">
+                    <h3 className="text-sm font-semibold text-foreground line-clamp-1 mb-1">
                       {rel.title}
                     </h3>
                     <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                      {rel.description ||
-                        (isZh
-                          ? "在 Pagepod 在线安全运行此交互式 HTML 应用。"
-                          : "Interactive HTML project hosted and sandboxed on Pagepod.")}
+                      {rel.description || t.runner.relatedFallbackDesc}
                     </p>
                   </div>
-                  <div className="pt-3 mt-3 border-t border-border/60 flex items-center justify-between text-xs font-mono text-muted-foreground">
-                    <span className="truncate max-w-[110px]">/p/{rel.slug}</span>
-                    <span className="flex items-center gap-1 text-emerald-500 font-medium shrink-0">
-                      <Play className="w-3 h-3 fill-emerald-500" />
-                      {labels.play}
+                  <div className="pt-3 mt-3 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
+                    <span className="font-mono truncate max-w-[110px]">/p/{rel.slug}</span>
+                    <span className="flex items-center gap-1 font-medium shrink-0 group-hover:text-foreground">
+                      <Play className="w-3 h-3" aria-hidden="true" />
+                      {t.runner.run}
                     </span>
                   </div>
                 </Link>
@@ -400,7 +314,7 @@ export function ProjectSeoSection({
             </div>
           </div>
         )}
-      </div>
-    </section>
+      </PageContainer>
+    </div>
   );
 }

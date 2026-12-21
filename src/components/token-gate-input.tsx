@@ -5,12 +5,14 @@ import { useRouter } from "next/navigation";
 import { KeyRound, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useLanguage } from "@/lib/i18n/context";
 
 interface TokenGateInputProps {
   slug: string;
 }
 
 export function TokenGateInput({ slug }: TokenGateInputProps) {
+  const { t } = useLanguage();
   const [token, setToken] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
@@ -28,13 +30,14 @@ export function TokenGateInput({ slug }: TokenGateInputProps) {
     <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-3">
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <KeyRound className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+          <KeyRound className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
           <Input
             type="text"
-            placeholder="Paste access token (e.g. sec_...)"
+            placeholder={t.tokenGate.placeholder}
+            aria-label={t.tokenGate.placeholder}
             value={token}
             onChange={(e) => setToken(e.target.value)}
-            className="pl-9 h-9 text-xs font-mono bg-card"
+            className="pl-9 h-9 text-sm font-mono placeholder:font-sans bg-card"
             autoFocus
           />
         </div>
@@ -42,20 +45,20 @@ export function TokenGateInput({ slug }: TokenGateInputProps) {
           type="submit"
           size="sm"
           disabled={isSubmitting || !token.trim()}
-          className="h-9 px-3 text-xs gap-1"
+          className="h-9 px-3 text-sm gap-1"
         >
           {isSubmitting ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
           ) : (
             <>
-              <span>Unlock</span>
+              <span>{t.tokenGate.unlock}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </>
           )}
         </Button>
       </div>
       <p className="text-xs text-muted-foreground text-left">
-        Tip: The project author can find the access token in their original share URL.
+        {t.tokenGate.tip}
       </p>
     </form>
   );

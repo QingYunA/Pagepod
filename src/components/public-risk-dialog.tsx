@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AlertTriangle, Lock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -29,7 +30,7 @@ export function PublicRiskDialog({
   onConfirmPublic,
   onSwitchToPrivate,
 }: PublicRiskDialogProps) {
-  const { t, locale } = useLanguage();
+  const { t } = useLanguage();
   const [agreed, setAgreed] = useState(false);
   const hasSevereRisk = matches.length > 0;
 
@@ -41,7 +42,7 @@ export function PublicRiskDialog({
             <div
               className={`w-8 h-8 rounded-md flex items-center justify-center border shrink-0 ${
                 hasSevereRisk
-                  ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30"
+                  ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30"
                   : "bg-muted text-foreground border-border"
               }`}
             >
@@ -62,7 +63,7 @@ export function PublicRiskDialog({
         {hasSevereRisk && (
           <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                 <AlertTriangle className="w-4 h-4" />
                 <span>{t.riskDialog.detectedTitle}</span>
               </span>
@@ -90,7 +91,7 @@ export function PublicRiskDialog({
                     <div className="text-muted-foreground">{ruleDesc}</div>
                     {m.sample && (
                       <code className="text-amber-700 dark:text-amber-300 font-mono text-xs bg-muted/60 px-1 py-0.5 rounded mt-0.5">
-                        {t.riskDialog.snippetLabel}: {m.sample}
+                        {t.riskDialog.snippetLabel}{m.sample}
                       </code>
                     )}
                   </div>
@@ -98,7 +99,7 @@ export function PublicRiskDialog({
               })}
             </div>
 
-            <p className="text-xs text-amber-700/90 dark:text-amber-300/90 leading-relaxed pt-1">
+            <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed pt-1">
               {t.riskDialog.adviceDesc}
             </p>
           </div>
@@ -114,12 +115,7 @@ export function PublicRiskDialog({
 
         {/* Checkbox agreement */}
         <label className="flex items-start gap-2.5 cursor-pointer pt-1 select-none">
-          <input
-            type="checkbox"
-            checked={agreed}
-            onChange={(e) => setAgreed(e.target.checked)}
-            className="mt-0.5 rounded border-input text-foreground focus:ring-1 focus:ring-ring"
-          />
+          <Checkbox checked={agreed} onCheckedChange={setAgreed} className="mt-0.5" />
           <span className="text-sm text-foreground font-medium leading-tight">
             {t.riskDialog.ackCheckbox}
           </span>
@@ -132,7 +128,7 @@ export function PublicRiskDialog({
             variant="default"
             size="sm"
             onClick={onSwitchToPrivate}
-            className="w-full sm:w-auto h-9 text-sm gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white"
+            className="w-full sm:w-auto h-9 text-sm gap-1.5"
           >
             <Lock className="w-4 h-4" />
             <span>{t.riskDialog.switchToPrivate}</span>

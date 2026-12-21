@@ -7,6 +7,7 @@ import type { PublicProjectCard, PublicRunnerProject } from "@/lib/public-projec
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/lib/i18n/context";
+import { toCategoryId } from "@/lib/categories";
 
 interface AntiBounceDrawerProps {
   project: PublicRunnerProject;
@@ -24,6 +25,7 @@ export function AntiBounceDrawer({
   const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const categoryName = t.categories[toCategoryId(project.category || "others")];
 
   const handleCopy = () => {
     if (typeof window !== "undefined") {
@@ -45,7 +47,11 @@ export function AntiBounceDrawer({
         >
           <Sparkles className="w-4 h-4 text-primary" />
           <span className="font-medium">
-            {isOpen ? t.runner.close : `${t.runner.details} & ${relatedProjects.length} ${t.runner.relatedTitle}`}
+            {isOpen
+              ? t.runner.close
+              : relatedProjects.length > 0
+              ? `${t.runner.details} · ${t.runner.relatedCount.replace("{count}", String(relatedProjects.length))}`
+              : t.runner.details}
           </span>
           {isOpen ? (
             <ChevronDown className="w-4 h-4" />
@@ -57,19 +63,19 @@ export function AntiBounceDrawer({
 
       {/* Drawer Body */}
       {isOpen && (
-        <div className="pointer-events-auto w-full max-w-5xl mx-auto p-4 sm:p-6 rounded-t-2xl border-t border-x border-border/90 bg-background/95 backdrop-blur-xl shadow-2xl transition-all duration-300 animate-in slide-in-from-bottom-6 space-y-5">
+        <div className="pointer-events-auto w-full max-w-5xl mx-auto p-4 sm:p-6 rounded-t-xl border-t border-x border-border bg-background/95 backdrop-blur-xl shadow-sm transition-all duration-300 animate-in slide-in-from-bottom-6 space-y-5">
           {/* Top Row: Meta + Quick Actions */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/60">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="text-xs px-2 py-0.5 uppercase font-mono border-border">
-                  {project.category}
+                <Badge variant="outline" className="text-xs px-2 py-0.5">
+                  {categoryName}
                 </Badge>
                 <Badge variant="secondary" className="text-xs px-2 py-0.5 font-mono">
                   {project.language.toUpperCase()}
                 </Badge>
-                <span className="text-xs text-muted-foreground font-mono">
-                  {project.viewCount} {t.gallery.totalCount.replace("{count}", "").trim()}
+                <span className="text-xs text-muted-foreground">
+                  {project.viewCount} {t.gallery.views}
                 </span>
               </div>
               <h3 className="text-base font-semibold text-foreground">
@@ -129,7 +135,7 @@ export function AntiBounceDrawer({
                   href={`/explore/${project.category}`}
                   className="hover:text-foreground transition-colors text-xs"
                 >
-                  {t.categories.all} →
+                  {t.projectSeo.viewAllIn.replace("{category}", categoryName)} →
                 </Link>
               </div>
 
@@ -138,24 +144,24 @@ export function AntiBounceDrawer({
                   <Link
                     key={rel.slug}
                     href={`/p/${rel.slug}`}
-                    className="group p-3.5 rounded-xl border border-border/70 bg-card/60 hover:bg-card hover:border-foreground/30 transition-all flex flex-col justify-between text-left space-y-2"
+                    className="group p-3.5 rounded-xl border border-border/70 bg-card/60 hover:bg-card hover:border-foreground/30 transition-colors flex flex-col justify-between text-left space-y-2"
                   >
                     <div>
-                      <span className="text-xs font-mono text-muted-foreground uppercase block mb-1">
-                        {rel.category}
+                      <span className="text-xs text-muted-foreground block mb-1">
+                        {t.categories[toCategoryId(rel.category || "others")]}
                       </span>
                       <h4 className="text-sm font-medium text-foreground group-hover:text-primary transition-colors line-clamp-1">
                         {rel.title}
                       </h4>
                       <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                        {rel.description || "Interactive HTML project."}
+                        {rel.description || t.runner.relatedFallbackDesc}
                       </p>
                     </div>
                     <div className="flex items-center justify-between pt-2 text-xs text-muted-foreground border-t border-border/40">
                       <span className="font-mono truncate max-w-[90px]">/p/{rel.slug}</span>
-                      <span className="inline-flex items-center gap-1 text-emerald-500 font-medium">
-                        <Play className="w-3 h-3 fill-emerald-500" />
-                        Run
+                      <span className="inline-flex items-center gap-1 font-medium group-hover:text-foreground">
+                        <Play className="w-3 h-3" aria-hidden="true" />
+                        {t.runner.run}
                       </span>
                     </div>
                   </Link>
