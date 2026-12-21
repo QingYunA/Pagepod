@@ -1669,7 +1669,7 @@ export const translations = {
       editProjectTitle: "Edit Project",
     },
     tokens: {
-      title: "API Access Tokens & Keys",
+      title: "API tokens",
       subtitle: "Personal Access Tokens grant full programmatic access to upload and manage HTML projects from CLI, CI/CD, Cursor, or automated scripts.",
       storageNotice: "Stored using SHA-256 hashes and displayed only once upon creation.",
       interactiveDocs: "API Docs",

@@ -22,7 +22,7 @@ export function SettingsShell({ active, title, description, children }: Settings
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col antialiased">
       <header className="sticky top-0 z-30 w-full border-b border-border/80 bg-background/95 backdrop-blur-xs">
-        <PageContainer className="h-14 flex items-center justify-between">
+        <PageContainer size="narrow" className="h-14 flex items-center justify-between">
           <Button
             variant="ghost"
             size="sm"
@@ -94,7 +94,7 @@ export function SettingsShell({ active, title, description, children }: Settings
           )}
         </nav>
 
-        <div className="space-y-6">{children}</div>
+        <div className="flex flex-col gap-6">{children}</div>
       </PageContainer>
     </div>
   );
