@@ -10,7 +10,7 @@ type ProjectGateProps =
   | { kind: "removed"; summary?: string | null; appealUrl: string }
   | { kind: "pending" }
   | { kind: "private"; slug: string }
-  | { kind: "unlisted"; slug: string };
+  | { kind: "unlisted"; slug: string; rejectedToken?: string };
 
 export function ProjectGate(props: ProjectGateProps) {
   const { t } = useLanguage();
@@ -45,7 +45,9 @@ export function ProjectGate(props: ProjectGateProps) {
           {g.signIn}
         </Button>
       )}
-      {props.kind === "unlisted" && <TokenGateInput slug={props.slug} />}
+      {props.kind === "unlisted" && (
+        <TokenGateInput key={props.rejectedToken ?? ""} slug={props.slug} rejectedToken={props.rejectedToken} />
+      )}
     </main>
   );
 }

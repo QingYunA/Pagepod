@@ -63,12 +63,14 @@ export async function generateProjectMetadata({ params }: ProjectPageProps): Pro
     return {
       title:
         project.reviewStatus === "rejected"
-          ? "Project Removed / 项目已违规下架"
+          ? "Project Removed"
+          : project.reviewStatus === "pending"
+          ? "Project Under Review"
           : project.isGuestTransient
           ? `${project.title || slug} (Guest Preview)`
           : project.visibility === "unlisted"
-          ? "Unlisted Project / 未公开保护项目"
-          : "Private Project / 私有保护项目",
+          ? "Unlisted Project"
+          : "Private Project",
       description: "Content is not publicly indexed on Pagepod.",
       robots: { index: false, follow: false },
     };
@@ -163,7 +165,7 @@ export async function renderProjectPage({ slug, token, currentUser }: RenderProj
   }
 
   if (project.visibility === "unlisted" && !isTokenValid) {
-    return <ProjectGate kind="unlisted" slug={project.slug} />;
+    return <ProjectGate kind="unlisted" slug={project.slug} rejectedToken={token?.trim() || undefined} />;
   }
 
   if (project.assetType === "single_html") {
@@ -257,18 +259,22 @@ export async function renderProjectPage({ slug, token, currentUser }: RenderProj
                   ]),
             ],
           },
-          {
-            "@type": "FAQPage",
-            "@id": `${siteUrl}/p/${slug}#faq`,
-            mainEntity: profile.faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: faq.answer,
-              },
-            })),
-          },
+          ...(profile.faqs.length > 0
+            ? [
+                {
+                  "@type": "FAQPage",
+                  "@id": `${siteUrl}/p/${slug}#faq`,
+                  mainEntity: profile.faqs.map((faq) => ({
+                    "@type": "Question",
+                    name: faq.question,
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      text: faq.answer,
+                    },
+                  })),
+                },
+              ]
+            : []),
         ],
       }
     : null;

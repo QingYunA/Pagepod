@@ -121,28 +121,30 @@ export function ProjectSeoSection({
           )}
         </div>
 
-        <div lang={contentLang} className="space-y-4">
-          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
-            <span lang={locale === "zh" ? "zh-CN" : "en"}>{labels.useCasesTitle}</span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {profile.useCases.map((uc, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-xl border border-border bg-card/60 space-y-2 flex flex-col justify-start"
-              >
-                <div className="font-medium text-foreground text-sm flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                  <span>{uc.title}</span>
+        {profile.useCases.length > 0 && (
+          <div lang={contentLang} className="space-y-4">
+            <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-primary" aria-hidden="true" />
+              <span lang={locale === "zh" ? "zh-CN" : "en"}>{labels.useCasesTitle}</span>
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {profile.useCases.map((uc, idx) => (
+                <div
+                  key={idx}
+                  className="p-5 rounded-xl border border-border bg-card/60 space-y-2 flex flex-col justify-start"
+                >
+                  <div className="font-medium text-foreground text-sm flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                    <span>{uc.title}</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {uc.description}
+                  </p>
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {uc.description}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {profile.shortcuts && profile.shortcuts.length > 0 && (
           <div lang={contentLang} className="space-y-4">
@@ -168,28 +170,30 @@ export function ProjectSeoSection({
           </div>
         )}
 
-        <div lang={contentLang} className="space-y-4">
-          <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-primary" aria-hidden="true" />
-            <span lang={locale === "zh" ? "zh-CN" : "en"}>{labels.faqTitle}</span>
-          </h2>
-          <div className="divide-y divide-border border border-border rounded-xl bg-card/40 overflow-hidden">
-            {profile.faqs.map((faq, idx) => (
-              <details
-                key={idx}
-                className="group p-4 sm:p-5 transition-colors hover:bg-muted/30 open:bg-muted/20"
-              >
-                <summary className="cursor-pointer list-none font-medium text-sm text-foreground flex items-center justify-between gap-4 select-none">
-                  <span className="leading-snug">{faq.question}</span>
-                  <ChevronRight className="w-4 h-4 text-muted-foreground transition-transform duration-200 group-open:rotate-90 shrink-0" />
-                </summary>
-                <div className="pt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 mt-3">
-                  {faq.answer}
-                </div>
-              </details>
-            ))}
+        {profile.faqs.length > 0 && (
+          <div lang={contentLang} className="space-y-4">
+            <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
+              <HelpCircle className="w-4 h-4 text-primary" aria-hidden="true" />
+              <span lang={locale === "zh" ? "zh-CN" : "en"}>{labels.faqTitle}</span>
+            </h2>
+            <div className="divide-y divide-border border border-border rounded-xl bg-card/40 overflow-hidden">
+              {profile.faqs.map((faq, idx) => (
+                <details
+                  key={idx}
+                  className="group p-4 sm:p-5 transition-colors hover:bg-muted/30 open:bg-muted/20"
+                >
+                  <summary className="cursor-pointer list-none font-medium text-sm text-foreground flex items-center justify-between gap-4 select-none">
+                    <span className="leading-snug">{faq.question}</span>
+                    <ChevronRight className="w-4 h-4 text-muted-foreground transition-transform duration-200 group-open:rotate-90 shrink-0" />
+                  </summary>
+                  <div className="pt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 mt-3">
+                    {faq.answer}
+                  </div>
+                </details>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="p-5 sm:p-6 rounded-xl border border-border bg-card/50 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
