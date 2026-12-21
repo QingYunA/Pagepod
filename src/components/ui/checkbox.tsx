@@ -21,7 +21,7 @@ function Checkbox({ className, onCheckedChange, ...props }: CheckboxProps) {
     <CheckboxPrimitive
       onCheckedChange={(checked) => onCheckedChange?.(checked === true)}
       className={cn(
-        "inline-flex h-3.5 w-3.5 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-muted-foreground bg-background text-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-checked:border-foreground data-checked:bg-foreground data-indeterminate:border-foreground data-indeterminate:bg-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "inline-flex h-3.5 w-3.5 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-input bg-background text-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-checked:border-foreground data-checked:bg-foreground data-indeterminate:border-foreground data-indeterminate:bg-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
       {...props}

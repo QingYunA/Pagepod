@@ -222,7 +222,7 @@ export default function WorkspaceFolderTree({
                 "text-xs px-2 py-0.5 rounded-full font-mono transition-opacity",
                 isSelected
                   ? "bg-background text-foreground font-semibold"
-                  : "text-muted-foreground/80 group-hover:text-foreground"
+                  : "text-muted-foreground group-hover:text-foreground"
               )}
             >
               {count}
@@ -362,7 +362,7 @@ export default function WorkspaceFolderTree({
         </div>
 
         {folders.length === 0 ? (
-          <div className="py-4 px-2 text-center text-xs text-muted-foreground/70 border border-dashed border-border/60 rounded-md">
+          <div className="py-4 px-2 text-center text-xs text-muted-foreground border border-dashed border-border/60 rounded-md">
             <p>{t.workspace.noFoldersYet}</p>
             <Button
               variant="link"

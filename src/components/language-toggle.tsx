@@ -11,8 +11,7 @@ export function LanguageToggle() {
   return (
     <Button
       variant="ghost"
-      size="sm"
-      className="h-9 px-2.5 text-xs text-muted-foreground hover:text-foreground gap-1.5 font-mono cursor-pointer shrink-0"
+      className="px-2.5 text-muted-foreground hover:text-foreground gap-1.5 shrink-0"
       onClick={() => setLocale(locale === "zh" ? "en" : "zh")}
       title={locale === "zh" ? "Switch to English" : "切换为中文"}
     >

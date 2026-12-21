@@ -38,7 +38,7 @@
     --destructive: #ef4444;
     --destructive-foreground: #fafafa;
     --border: #e4e4e7;
-    --input: #e4e4e7;
+    --input: #8e8e98;
     --ring: #18181b;
     --radius: 0.5rem;
   }
@@ -61,7 +61,7 @@
     --destructive: #ef4444;
     --destructive-foreground: #fafafa;
     --border: #27272a;
-    --input: #27272a;
+    --input: #63636c;
     --ring: #d4d4d8;
   }
 }
