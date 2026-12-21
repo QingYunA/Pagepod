@@ -27,6 +27,8 @@ import {
 import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
+import { PageContainer } from "@/components/page-container";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import { useLanguage } from "@/lib/i18n/context";
@@ -34,6 +36,25 @@ import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 
 type AuthStep = "auth" | "forgot" | "reset-password" | "verify";
+
+function PasswordToggle({ visible, onToggle }: { visible: boolean; onToggle: () => void }) {
+  const { t } = useLanguage();
+  const label = visible ? t.auth.hidePassword : t.auth.showPassword;
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon-sm"
+      tabIndex={-1}
+      onClick={onToggle}
+      aria-label={label}
+      title={label}
+      className="absolute right-0.5 top-0.5 text-muted-foreground hover:text-foreground"
+    >
+      {visible ? <EyeOff /> : <Eye />}
+    </Button>
+  );
+}
 
 function LoginForm() {
   const { t, locale } = useLanguage();
@@ -349,15 +370,7 @@ function LoginForm() {
                 autoComplete="new-password"
                 className="h-9 text-sm pr-9"
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                tabIndex={-1}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors p-0.5 rounded cursor-pointer"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
+              <PasswordToggle visible={showPassword} onToggle={() => setShowPassword(!showPassword)} />
             </div>
           </div>
 
@@ -386,15 +399,7 @@ function LoginForm() {
                   isResetPasswordMismatch ? "border-destructive/60 focus-visible:ring-destructive/30" : ""
                 }`}
               />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                tabIndex={-1}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors p-0.5 rounded cursor-pointer"
-                aria-label={showConfirmPassword ? "Hide password" : "Show password"}
-              >
-                {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
+              <PasswordToggle visible={showConfirmPassword} onToggle={() => setShowConfirmPassword(!showConfirmPassword)} />
             </div>
           </div>
 
@@ -627,7 +632,7 @@ function LoginForm() {
             <span className="w-full border-t border-border" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-background px-2 text-muted-foreground font-mono">
+            <span className="bg-card px-2 text-muted-foreground font-mono">
               {t.auth.orDivider}
             </span>
           </div>
@@ -693,15 +698,7 @@ function LoginForm() {
                 autoComplete={activeTab === "signup" ? "new-password" : "current-password"}
                 className="h-9 text-sm pr-9"
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                tabIndex={-1}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors p-0.5 rounded cursor-pointer"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
+              <PasswordToggle visible={showPassword} onToggle={() => setShowPassword(!showPassword)} />
             </div>
           </div>
 
@@ -743,15 +740,7 @@ function LoginForm() {
                     isSignupPasswordMismatch && "border-destructive/60 focus-visible:ring-destructive/30"
                   )}
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  tabIndex={-1}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors p-0.5 rounded cursor-pointer"
-                  aria-label={showConfirmPassword ? "Hide password" : "Show password"}
-                >
-                  {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
+                <PasswordToggle visible={showConfirmPassword} onToggle={() => setShowConfirmPassword(!showConfirmPassword)} />
               </div>
             </div>
           </div>
@@ -787,7 +776,7 @@ function LoginForm() {
                     type="button"
                     onClick={() => setDismissedErrorMsg(currentEmailError)}
                     className="text-muted-foreground hover:text-foreground text-xs p-0.5 cursor-pointer ml-1"
-                    title="Dismiss"
+                    aria-label={t.common.close}
                   >
                     ×
                   </button>
@@ -831,6 +820,7 @@ function LoginForm() {
                 <button
                   type="button"
                   onClick={() => setDismissedErrorMsg(currentEmailError)}
+                  aria-label={t.common.close}
                   className="text-muted-foreground hover:text-foreground text-xs p-0.5 cursor-pointer ml-1"
                 >
                   ×
@@ -899,15 +889,7 @@ function LoginForm() {
               autoComplete="current-password"
               className="h-9 text-sm pr-9"
             />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              tabIndex={-1}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors p-0.5 rounded cursor-pointer"
-              aria-label={showPassword ? "Hide password" : "Show password"}
-            >
-              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            </button>
+            <PasswordToggle visible={showPassword} onToggle={() => setShowPassword(!showPassword)} />
           </div>
           {adminState?.error && (
             <p role="alert" className="text-xs text-destructive font-medium">
@@ -940,37 +922,41 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col antialiased">
-      {/* Top minimal bar with back button & language/theme controls */}
-      <header className="w-full px-6 py-4 flex items-center justify-between">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-8 text-xs text-muted-foreground hover:text-foreground"
-          render={<Link href="/" className="gap-1.5" />}
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>{t.auth.backHome}</span>
-        </Button>
-
-        <div className="flex items-center gap-1.5">
-          <LanguageToggle />
-          <ThemeToggle />
-        </div>
-      </header>
-
-      {/* Center Auth Container (Direct, unboxed, authentic shadcn authentication layout) */}
-      <main className="flex-1 flex items-center justify-center p-4 sm:p-8">
-        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
-          {/* Logo mark */}
-          <div className="mx-auto flex items-center justify-center gap-2.5 font-semibold text-sm">
-            <BrandLogo size={26} className="w-7 h-7" decorative />
-            <span>Pagepod</span>
+      <header className="w-full border-b border-border/80 bg-background">
+        <PageContainer className="h-14 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-semibold tracking-tight text-sm text-foreground"
+            >
+              <BrandLogo size={24} className="w-6 h-6 shrink-0" decorative />
+              <span>Pagepod</span>
+            </Link>
+            <div className="h-4 w-px bg-border" aria-hidden="true" />
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground hover:text-foreground"
+              render={<Link href="/" className="gap-1.5" />}
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>{t.auth.backHome}</span>
+            </Button>
           </div>
 
-          <Suspense fallback={<div className="text-center text-xs text-muted-foreground py-6">{t.auth.loading}</div>}>
+          <div className="flex items-center gap-1.5">
+            <LanguageToggle />
+            <ThemeToggle />
+          </div>
+        </PageContainer>
+      </header>
+
+      <main className="flex-1 flex items-start sm:items-center justify-center bg-muted/30 px-4 py-10 sm:py-16">
+        <Card className="w-full max-w-[26rem] p-6 sm:p-8">
+          <Suspense fallback={<div className="text-center text-sm text-muted-foreground py-6">{t.auth.loading}</div>}>
             <LoginForm />
           </Suspense>
-        </div>
+        </Card>
       </main>
     </div>
   );
