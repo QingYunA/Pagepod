@@ -165,7 +165,7 @@ export async function renderProjectPage({ slug, token, currentUser }: RenderProj
   }
 
   if (project.visibility === "unlisted" && !isTokenValid) {
-    return <ProjectGate kind="unlisted" slug={project.slug} rejectedToken={token?.trim() || undefined} />;
+    return <ProjectGate kind="unlisted" slug={project.slug} rejectedToken={token || undefined} />;
   }
 
   if (project.assetType === "single_html") {

@@ -52,8 +52,8 @@ export function getProjectSeoProfile(
     summary:
       fallbackProject?.description ||
       (isZh
-        ? `在浏览器中直接运行 ${title}，无需安装。`
-        : `Run ${title} in your browser. No install needed.`),
+        ? `在浏览器中直接运行 ${title}。`
+        : `Run ${title} in your browser.`),
     category,
     language: isZh ? "zh" : "en",
     useCases: [],
