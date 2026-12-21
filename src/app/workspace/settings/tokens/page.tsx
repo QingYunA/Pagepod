@@ -13,5 +13,5 @@ export default async function ApiTokensPage() {
 
   const tokens = await listUserApiTokens(user.id);
 
-  return <TokensClient initialTokens={tokens} userRole={user.role} />;
+  return <TokensClient initialTokens={tokens} />;
 }
