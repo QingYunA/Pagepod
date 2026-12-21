@@ -10,10 +10,12 @@ import {
   Eye,
   ShieldAlert,
   Key,
+  Plus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/page-header";
 import { useLanguage } from "@/lib/i18n/context";
 import { isClientCloudMode } from "@/lib/supabase/client";
 import ApiTokenGuideModal from "./api-token-guide";
@@ -24,22 +26,6 @@ interface WorkspaceDashboardHeaderProps {
   projectCount: number;
   publicCount: number;
   totalViews: number;
-}
-
-export function WorkspaceApiTokenHeaderButton() {
-  const { t } = useLanguage();
-
-  return (
-    <Button
-      variant="outline"
-      size="sm"
-      className="h-9 text-sm gap-1.5 border-border hidden sm:inline-flex"
-      render={<Link href="/workspace/settings/tokens" prefetch={true} />}
-    >
-      <Key className="w-4 h-4" />
-      <span>{t.nav.apiTokens}</span>
-    </Button>
-  );
 }
 
 export default function WorkspaceDashboardHeader({
@@ -54,6 +40,27 @@ export default function WorkspaceDashboardHeader({
 
   return (
     <div className="space-y-6">
+      <PageHeader
+        title={t.nav.workspace}
+        className="pb-0"
+        actions={
+          <>
+            <Button
+              variant="outline"
+              className="hidden sm:inline-flex gap-1.5"
+              render={<Link href="/workspace/settings/tokens" prefetch={true} />}
+            >
+              <Key className="w-4 h-4" />
+              <span>{t.nav.apiTokens}</span>
+            </Button>
+            <Button className="gap-1.5" render={<Link href="/workspace/upload" prefetch={true} />}>
+              <Plus className="w-4 h-4" />
+              <span>{t.gallery.uploadNow}</span>
+            </Button>
+          </>
+        }
+      />
+
       {/* Membership Plan Banner (Cloud mode only) */}
       {showPlanBanner && (currentUser?.planTier === "pro" ? (
         <div className="rounded-xl border border-border bg-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
@@ -172,9 +179,9 @@ export default function WorkspaceDashboardHeader({
       </div>
 
       {/* Privacy Notice Banner */}
-      <div className="rounded-xl border border-border bg-card/60 p-4.5 flex items-center justify-between gap-3 text-sm">
+      <div className="rounded-xl border border-border bg-card/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
         <div className="flex items-center gap-2.5">
-          <ShieldAlert className="w-4 h-4 text-emerald-500 shrink-0" />
+          <ShieldAlert className="w-4 h-4 text-emerald-500 shrink-0" aria-hidden="true" />
           <span className="text-muted-foreground">
             <strong className="text-foreground">
               {t.workspace.privacyBanner.title}
