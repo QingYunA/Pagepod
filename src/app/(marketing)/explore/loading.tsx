@@ -1,9 +1,10 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { PageContainer } from "@/components/page-container";
 
 export default function ExploreLoading() {
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 sm:py-12 space-y-8">
+    <PageContainer className="py-10 sm:py-12 space-y-8">
       {/* Header Skeleton */}
       <div className="space-y-3">
         <Skeleton className="h-4 w-24 rounded-full" />
@@ -45,6 +46,6 @@ export default function ExploreLoading() {
           </Card>
         ))}
       </div>
-    </div>
+    </PageContainer>
   );
 }

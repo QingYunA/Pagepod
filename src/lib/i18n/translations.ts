@@ -549,32 +549,55 @@ export const translations = {
       badge: "专题合辑 · Collections",
       title: "发现启发灵感的交互实验与网页原型",
       desc: "精选实用工具、生成艺术、网页轻游戏与产品概念雏形，在隔离沙箱中即时运行体验。",
-      viewAll: "前往画廊浏览全量项目",
+      viewAll: "前往画廊查看全部作品",
       openInRunner: "在沙箱中运行",
       popularTags: "按技术栈与分类探索",
       filterCategory: "按应用场景探索",
       itemsCount: "个作品",
+      emptyCategory: "暂无作品",
+      curatedWorks: "精选作品",
+      noPublicProjects: "当前暂无公开项目",
+      publishFirst: "上传首个作品",
+      galleryCtaTitle: "想看全部作品？",
+      galleryCtaDesc: "前往画廊浏览全部作品，支持搜索，鼠标悬停即可试玩。",
+      categoryDesc: {
+        tools: "计算器、文本转换、正则与日常开发小工具",
+        ai: "大模型客户端、提示词工具与 AI 对话界面",
+        games: "2048、街机、益智解谜等网页小游戏",
+        creative: "Three.js、Canvas 实验、着色器与 3D 视觉设计",
+        visualization: "交互图表、数据看板与 WebGL / SVG 可视化",
+        prototypes: "落地页、交互原型与界面设计稿",
+        animations: "CSS / SVG 动画、微交互与界面动效",
+        others: "不属于以上分类的网页应用与实验",
+      },
+    },
+    categoryPage: {
+      upload: "上传作品",
+      projects: "公开作品",
+      empty: "「{name}」下还没有公开作品。",
+      note: "所有作品都在隔离的 iframe 沙箱中运行，并有固定的分享链接。",
+      otherCategories: "浏览其他分类",
     },
     aboutPage: {
       badge: "设计初衷 · Rationale",
       title: "为什么构建 Pagepod",
-      subtitle: "无论是日常编写的互动小工具、网页轻游戏，还是前端界面原型与实验，Pagepod 为这些 HTML 代码提供持久的容器、纯净的沙箱与优雅的展示画廊。",
+      subtitle: "无论是互动小工具、网页小游戏，还是前端界面原型与实验，Pagepod 都为这些 HTML 文件提供固定链接、沙箱运行环境和公开画廊。",
       pillars: [
         {
-          title: "瞬时就绪 (Instant Runtime)",
-          desc: "零仓库依赖，零构建流水线。HTML 文件或 Zip 资源包即传即开，毫秒级响应。",
+          title: "上传即开",
+          desc: "不需要仓库，也不需要构建流程。HTML 文件或 Zip 资源包上传后即可打开。",
         },
         {
-          title: "严格账号级权限隔离与私有保护",
-          desc: "所有用户均可一键将作品设为完全私密保护，仅限拥有者本人的认证账号访问。平台在服务端和运行端点物理拦截所有未授权访客，确保未公开的原型绝对安全。",
+          title: "私有项目仅限本人访问",
+          desc: "可以随时把作品设为私密，只有登录本人账号才能访问。服务端和运行端点都会拦截未授权的访客，未公开的原型不会被他人看到。",
         },
         {
-          title: "物理沙箱隔离 (Hardened)",
-          desc: "深度定制的 iframe 沙箱物理阻绝主域 Cookie 与权限外溢，运行未知代码亦泰然自若。",
+          title: "沙箱隔离",
+          desc: "作品运行在定制的 iframe 沙箱中，无法读取主域的 Cookie，也无法越权访问主站。",
         },
         {
-          title: "工程流与 API (Automated)",
-          desc: "原生提供 RESTful 规范接口与 Personal Access Token，无缝契合 Cursor 与自动化发布链路。",
+          title: "API 与自动化发布",
+          desc: "提供 RESTful 接口和 Personal Access Token，可接入 Cursor 和自动化发布流程。",
         },
       ],
       communityTitle: "开源与社区",
@@ -589,8 +612,8 @@ export const translations = {
     },
     privacyPage: {
       badge: "更新日期：2026 年 9 月",
-      title: "隐私政策 (Privacy Policy)",
-      subtitle: "Pagepod 始终坚守严格的数据所有权边界、多层沙箱隔离与账号级权限保护。本政策明确规范了您的数据在平台上的处理方式与权益保障。",
+      title: "隐私政策",
+      subtitle: "本政策说明 Pagepod 如何处理您的数据，以及您对数据享有的权利。",
       sections: [
         {
           title: "1. 账号级私密项目保护",
@@ -606,17 +629,17 @@ export const translations = {
         },
         {
           title: "4. 第三方服务基础设施",
-          content: "依据具体部署环境，系统深度整合经过安全合规认证的云服务：Supabase（PostgreSQL 与身份验证）、Cloudflare（R2 对象存储与全球边缘加速）以及 Vercel（边缘托管）。上传的文件存放在 Cloudflare R2，由 Cloudflare 做静态加密，密钥由服务商管理。这不是端到端加密：平台在技术上可以读取文件内容，例如用于自动截图与内容审核。",
+          content: "依据具体部署环境，系统使用以下云服务：Supabase（PostgreSQL 与身份验证）、Cloudflare（R2 对象存储与全球边缘加速）以及 Vercel（边缘托管）。上传的文件存放在 Cloudflare R2，由 Cloudflare 做静态加密，密钥由服务商管理。这不是端到端加密：平台在技术上可以读取文件内容，例如用于自动截图与内容审核。",
         },
         {
           title: "5. 数据保留与随时删除权",
-          content: "您对上传的所有代码享有 100% 的全部所有权。您可以随时在个人工作区控制台中彻底删除任何项目，删除操作将永久彻底清除数据库元数据与对象存储文件。",
+          content: "您对上传的所有代码享有完整的所有权。您可以随时在个人工作区控制台中删除任何项目，删除操作将永久清除数据库元数据与对象存储文件。",
         },
       ],
     },
     termsPage: {
       badge: "生效日期：2026 年 9 月 (含计费与退款政策更新)",
-      title: "服务条款 (Terms of Service)",
+      title: "服务条款",
       subtitle: "在您使用 Pagepod 托管平台或发布任何 HTML 内容之前，请认真阅读以下服务条款与免责协议。",
       sections: [
         {
@@ -633,7 +656,7 @@ export const translations = {
         },
         {
           title: "4. 免责声明与运行风险",
-          content: "平台提供严格的前端沙箱隔离保护，但公开网页执行纯属前端运行行为。Pagepod 按“现状 (As-is)”提供服务，不对用户因主动公开个人密钥或凭据所造成的损失承担任何责任。",
+          content: "平台为公开作品提供前端沙箱隔离，但公开网页执行属于前端运行行为。Pagepod 按“现状”提供服务，不对用户因主动公开个人密钥或凭据所造成的损失承担任何责任。",
         },
         {
           title: "5. 侵权与下架机制 (DMCA)",
@@ -642,7 +665,7 @@ export const translations = {
         {
           title: "6. 付费方案、计费与支付授权",
           content:
-            "Pagepod 为数字在线软件服务 (SaaS)，提供免费版以及一次性买断制方案（Lite 终身版 $4.90、Pro 终身版 $9.90）。一次性买断方案属于单一授权交易，生效后永久享有对应的项目托管数量与存储空间配额，无任何自动续费或周期性隐形扣费。\n\n本平台的支付服务由具备行业最高安全认证 (PCI-DSS) 的合规商业记录商 (Merchant of Record) Waffo Pancake 及 PayPal 提供安全处理。Pagepod 服务器绝不存储您的完整信用卡号、CVC 码等敏感支付数据。标价未包含各地区法定消费税或增值税（如适用），税费将在收银台结账时根据您所在的国家与法域依法结算。",
+            "Pagepod 为数字在线软件服务 (SaaS)，提供免费版以及一次性买断制方案（Lite 终身版 $4.90、Pro 终身版 $9.90）。一次性买断方案属于单一授权交易，生效后永久享有对应的项目托管数量与存储空间配额，无任何自动续费或周期性隐形扣费。\n\n本平台的支付服务由通过 PCI-DSS 安全认证的商户记录方 (Merchant of Record) Waffo Pancake 及 PayPal 提供安全处理。Pagepod 服务器绝不存储您的完整信用卡号、CVC 码等敏感支付数据。标价未包含各地区法定消费税或增值税（如适用），税费将在收银台结账时根据您所在的国家与法域依法结算。",
         },
         {
           title: "7. 退款政策、申请条件与例外情况",
@@ -652,7 +675,7 @@ export const translations = {
         {
           title: "8. 账单异议与先行协商机制",
           content:
-            "如您在银行对账单上发现任何未识别或存有疑问的扣款条目，我们强烈建议您在联系发卡机构发起争议（Chargeback）前，优先发送邮件至 support@pagepod.dev 与我们沟通。我们承诺在 2 个工作日内响应，并在 5 个工作日内完成排查并妥善解决任何已确认的计费偏差，协助您以最高效透明的方式解决问题。",
+            "如您在银行对账单上发现任何未识别或存有疑问的扣款条目，我们强烈建议您在联系发卡机构发起争议（Chargeback）前，优先发送邮件至 support@pagepod.dev 与我们沟通。我们承诺在 2 个工作日内响应，并在 5 个工作日内完成排查并妥善解决任何已确认的计费偏差，协助您以高效、透明的方式解决问题。",
         },
       ],
     },
@@ -1381,11 +1404,34 @@ export const translations = {
       popularTags: "Explore by ecosystem",
       filterCategory: "Browse by topic",
       itemsCount: "projects",
+      emptyCategory: "No projects yet",
+      curatedWorks: "Curated Works",
+      noPublicProjects: "No public projects yet",
+      publishFirst: "Publish the first project",
+      galleryCtaTitle: "Looking for all works?",
+      galleryCtaDesc: "Browse everything in the showcase with search and hover previews.",
+      categoryDesc: {
+        tools: "Calculators, text converters, formatters, and utilities",
+        ai: "LLM clients, prompt tools, and AI chat interfaces",
+        games: "2048, arcade, puzzles, and other web mini-games",
+        creative: "Three.js, Canvas experiments, shaders, and 3D visuals",
+        visualization: "Interactive charts, dashboards, and WebGL / SVG visuals",
+        prototypes: "Landing pages, interactive UI demos, and prototypes",
+        animations: "CSS / SVG animation, micro-interactions, and UI motion",
+        others: "Web apps and experiments that fit no other category",
+      },
+    },
+    categoryPage: {
+      upload: "Upload a project",
+      projects: "Public projects",
+      empty: "No public projects in {name} yet.",
+      note: "Every project runs in an isolated iframe sandbox and has a permanent share link.",
+      otherCategories: "Browse other categories",
     },
     aboutPage: {
       badge: "Design Rationale",
       title: "Why we built Pagepod",
-      subtitle: "Whether it is an interactive utility, a canvas mini-game, or a frontend prototype, Pagepod gives standalone HTML files a permanent home, a hardened sandbox, and an elegant showcase.",
+      subtitle: "Whether it is an interactive utility, a canvas mini-game, or a frontend prototype, Pagepod gives standalone HTML files a permanent link, a sandboxed runner, and a public showcase.",
       pillars: [
         {
           title: "Instant Runtime",
@@ -1393,7 +1439,7 @@ export const translations = {
         },
         {
           title: "Strict Account-Level Privacy Protection",
-          desc: "All users can mark projects Private with one click. Our platform enforces strict account-level access control, blocking unauthorized visitors and crawlers completely.",
+          desc: "All users can mark projects Private with one click. Our platform enforces strict account-level access control, blocking unauthorized visitors and crawlers.",
         },
         {
           title: "Hardened Isolation",
