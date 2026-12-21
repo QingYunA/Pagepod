@@ -629,7 +629,7 @@ export const translations = {
         },
         {
           title: "4. 第三方服务基础设施",
-          content: "依据具体部署环境，系统使用以下云服务：Supabase（PostgreSQL 与身份验证）、Cloudflare（R2 对象存储与全球边缘加速）以及 Vercel（边缘托管）。上传的文件存放在 Cloudflare R2，由 Cloudflare 做静态加密，密钥由服务商管理。这不是端到端加密：平台在技术上可以读取文件内容，例如用于自动截图与内容审核。",
+          content: "依据具体部署环境，系统使用以下经过安全合规认证的云服务：Supabase（PostgreSQL 与身份验证）、Cloudflare（R2 对象存储与全球边缘加速）以及 Vercel（边缘托管）。上传的文件存放在 Cloudflare R2，由 Cloudflare 做静态加密，密钥由服务商管理。这不是端到端加密：平台在技术上可以读取文件内容，例如用于自动截图与内容审核。",
         },
         {
           title: "5. 数据保留与随时删除权",
@@ -656,7 +656,7 @@ export const translations = {
         },
         {
           title: "4. 免责声明与运行风险",
-          content: "平台为公开作品提供前端沙箱隔离，但公开网页执行属于前端运行行为。Pagepod 按“现状”提供服务，不对用户因主动公开个人密钥或凭据所造成的损失承担任何责任。",
+          content: "平台为托管作品提供前端沙箱隔离，但公开网页执行属于前端运行行为。Pagepod 按“现状”提供服务，不对用户因主动公开个人密钥或凭据所造成的损失承担任何责任。",
         },
         {
           title: "5. 侵权与下架机制 (DMCA)",

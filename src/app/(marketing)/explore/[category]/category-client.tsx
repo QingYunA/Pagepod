@@ -13,14 +13,17 @@ import { LanguageFilter, useLanguageFilter } from "../language-filter";
 
 interface CategoryClientProps {
   category: CategoryId;
+  seoName: string;
+  seoDesc: string;
   projects: PublicProjectCard[];
 }
 
 const breadcrumbLink =
   "inline-flex items-center min-h-8 hover:text-foreground transition-colors";
 
-export default function CategoryClient({ category, projects }: CategoryClientProps) {
-  const { t } = useLanguage();
+export default function CategoryClient({ category, seoName, seoDesc, projects }: CategoryClientProps) {
+  const { t, locale } = useLanguage();
+  const isEn = locale === "en";
   const [selectedLanguage, setSelectedLanguage] = useLanguageFilter();
   const name = t.categories[category];
   const Icon = CATEGORY_ICONS[category];
@@ -46,8 +49,8 @@ export default function CategoryClient({ category, projects }: CategoryClientPro
             <span className="text-foreground font-medium">{name}</span>
           </nav>
         }
-        title={name}
-        description={t.explore.categoryDesc[category]}
+        title={isEn ? seoName : name}
+        description={isEn ? seoDesc : t.explore.categoryDesc[category]}
         actions={
           <Button className="h-9 text-sm font-medium" render={<Link href="/workspace/upload" />}>
             {t.categoryPage.upload}

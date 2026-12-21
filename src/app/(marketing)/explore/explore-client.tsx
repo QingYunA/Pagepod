@@ -66,7 +66,7 @@ export default function ExploreClient({ projects }: ExploreClientProps) {
                     </Badge>
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors"
+                      className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-[color,transform] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </div>
                 ) : (

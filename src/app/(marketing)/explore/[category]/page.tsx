@@ -126,6 +126,8 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
   return (
     <CategoryClient
       category={category}
+      seoName={CATEGORY_MAP[category].seoName}
+      seoDesc={CATEGORY_MAP[category].desc}
       projects={publicProjects.map(toPublicProjectCard)}
     />
   );
