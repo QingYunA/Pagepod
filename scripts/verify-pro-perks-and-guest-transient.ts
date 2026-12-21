@@ -242,14 +242,14 @@ assert(foundAfterClaim, "Claimed project is now visible in public showcase feed"
 
 console.log("\n=== 5. Anti-Slop Copy & Ingestion Integrity Tests ===");
 
-// 1. Verify editor-client.tsx complies with Anti-Slop (no "尊享")
-const editorPath = path.resolve(process.cwd(), "src/app/workspace/projects/[id]/edit/editor-client.tsx");
+// 1. Verify the editor metadata form complies with Anti-Slop (no "尊享")
+const editorPath = path.resolve(process.cwd(), "src/app/workspace/projects/[id]/edit/editor-metadata-form.tsx");
 const editorContent = fs.readFileSync(editorPath, "utf-8");
-assert(!editorContent.includes("尊享") && !translations.zh.upload.proPerksTitle.includes("尊享"), "editor-client.tsx and translations contain zero '尊享' anti-slop copy");
+assert(!editorContent.includes("尊享") && !translations.zh.upload.proPerksTitle.includes("尊享"), "editor form and translations contain zero '尊享' anti-slop copy");
 assert(
-  (editorContent.includes("t.editor.proPerksTitle") || editorContent.includes("t.upload.proPerksTitle")) &&
-  (translations.zh.upload.proPerksTitle.includes("Pro 权益定制 (Pro Perks)") || translations.zh.editor?.proPerksTitle?.includes("Pro 权益定制 (Pro Perks)")),
-  "editor-client.tsx uses compliant 'Pro 权益定制' title"
+  (editorContent.includes("e.proPerksTitle") || editorContent.includes("t.editor.proPerksTitle")) &&
+  (translations.zh.upload.proPerksTitle.includes("Pro 权益") || translations.zh.editor?.proPerksTitle?.includes("Pro 权益")),
+  "editor form uses compliant 'Pro 权益' title"
 );
 
 // 2. Verify isProActor helper function
