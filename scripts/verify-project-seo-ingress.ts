@@ -130,9 +130,9 @@ async function runVerification() {
   });
   assert(fallback.slug === "my-custom-unlisted-app", "Fallback slug should match input");
   assert(fallback.headline.includes("Custom Developer Tool"), "Fallback headline should reflect project title");
-  assert(fallback.faqs.length >= 2, "Fallback should contain default safe FAQs");
-  assert(fallback.useCases.length >= 2, "Fallback should contain default safe use cases");
-  console.log("✅ Fallback generator produces safe, professional SEO profiles.");
+  assert(fallback.faqs.length === 0, "Fallback should not invent generic FAQs");
+  assert(fallback.useCases.length === 0, "Fallback should not invent generic use cases");
+  console.log("✅ Fallback generator produces a minimal SEO profile without boilerplate sections.");
 
   // 3. Test JSON-LD Graph Schema Generation
   const profile2048 = PROJECT_SEO_MANIFEST["2048-classic"];
